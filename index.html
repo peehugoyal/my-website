@@ -1,0 +1,1829 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GharSeva — Trusted household help near you</title>
+  <meta name="description" content="Find verified maids, cooks, cleaners and caregivers in your neighbourhood. Compare rates, read reviews and chat directly — no agency fees." />
+  <meta name="theme-color" content="#FAF6EF" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231A4F47'/%3E%3Cpath d='M14 31 32 16l18 15' fill='none' stroke='%23FAF6EF' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M19 29v19h26V29' fill='none' stroke='%23FAF6EF' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='m26 38 4 4 8-9' fill='none' stroke='%23E8A65D' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>document.documentElement.classList.add('js');</script>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: { 50: '#FDFBF7', 100: '#FAF6EF', 200: '#F2EADF', 300: '#E8DCCB' },
+            ink: '#1B1A17',
+            brand: {
+              50: '#EFF9F5', 100: '#D8F0E7', 200: '#B2E2D3', 300: '#82CDB8',
+              400: '#4FB29A', 500: '#2E9680', 600: '#207A69', 700: '#1C6257',
+              800: '#1A4F47', 900: '#18423C', 950: '#0B2622'
+            },
+            clay: { 300: '#F3C58E', 400: '#E8A65D', 500: '#DD8F3C', 600: '#C4762B' }
+          },
+          fontFamily: {
+            sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+            display: ['Fraunces', 'Georgia', 'serif']
+          },
+          boxShadow: {
+            soft: '0 1px 2px rgba(27,26,23,.04), 0 12px 32px -18px rgba(27,26,23,.22)',
+            lift: '0 2px 4px rgba(27,26,23,.03), 0 28px 56px -24px rgba(27,26,23,.28)'
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body { font-feature-settings: "ss01" 1, "cv11" 1; }
+    ::selection { background: #B2E2D3; color: #0B2622; }
+    .dot-grid {
+      background-image: radial-gradient(rgba(27, 26, 23, .06) 1px, transparent 1px);
+      background-size: 22px 22px;
+      -webkit-mask-image: radial-gradient(ellipse at 50% 40%, #000 15%, transparent 75%);
+      mask-image: radial-gradient(ellipse at 50% 40%, #000 15%, transparent 75%);
+    }
+    .select-clean {
+      appearance: none; -webkit-appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2378716c' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+      background-position: right .9rem center; background-repeat: no-repeat; background-size: 14px;
+      padding-right: 2.3rem;
+    }
+    .field-label { display: block; margin-bottom: .375rem; font-size: .78rem; font-weight: 600; color: #44403c; }
+    .field-input {
+      width: 100%; border-radius: .9rem; border: 1px solid #d6d3d1; background: #fff;
+      padding: .62rem .85rem; font-size: .875rem; line-height: 1.4; color: #1c1917;
+      transition: border-color .15s ease, box-shadow .15s ease;
+    }
+    .field-input::placeholder { color: #a8a29e; }
+    .field-input:focus { outline: none; border-color: #2E9680; box-shadow: 0 0 0 4px rgba(46, 150, 128, .12); }
+    .field-input.is-invalid { border-color: #f87171; box-shadow: 0 0 0 4px rgba(248, 113, 113, .12); }
+    select.field-input {
+      appearance: none; -webkit-appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2378716c' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+      background-position: right .9rem center; background-repeat: no-repeat; background-size: 14px;
+      padding-right: 2.25rem;
+    }
+    textarea.field-input { min-height: 84px; resize: vertical; }
+    .field-error { display: none; margin-top: .375rem; font-size: .74rem; line-height: 1.4; color: #dc2626; }
+    .field-error.is-shown { display: block; }
+    :focus-visible { outline: 2px solid #2E9680; outline-offset: 2px; }
+
+    .js .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s cubic-bezier(.22,1,.36,1), transform .7s cubic-bezier(.22,1,.36,1); }
+    .js .reveal.is-visible { opacity: 1; transform: none; }
+
+    @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+    .animate-float { animation: float 7s ease-in-out infinite; }
+    @keyframes typing { 0%, 60%, 100% { transform: translateY(0); opacity: .35; } 30% { transform: translateY(-3px); opacity: 1; } }
+    .typing-dot { animation: typing 1.2s ease-in-out infinite; }
+    @keyframes modalIn { from { opacity: 0; transform: translateY(14px) scale(.98); } to { opacity: 1; transform: none; } }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+    .chat-root { pointer-events: none; }
+    .chat-root.is-open { pointer-events: auto; }
+    .chat-overlay { opacity: 0; visibility: hidden; transition: opacity .3s ease, visibility .3s; }
+    .chat-root.is-open .chat-overlay { opacity: 1; visibility: visible; }
+    .chat-panel { transform: translateX(100%); visibility: hidden; transition: transform .4s cubic-bezier(.22,1,.36,1), visibility .4s; }
+    .chat-root.is-open .chat-panel { transform: translateX(0); visibility: visible; }
+    #chat-body { scrollbar-width: thin; scrollbar-color: #d6d3d1 transparent; }
+    #chat-body::-webkit-scrollbar { width: 5px; }
+    #chat-body::-webkit-scrollbar-thumb { background: #e7e5e4; border-radius: 999px; }
+    input[type="checkbox"] { accent-color: #207A69; }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .js .reveal { opacity: 1; transform: none; transition: none; }
+      .animate-float, .typing-dot { animation: none; }
+      * { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
+    }
+  </style>
+</head>
+
+<body class="bg-cream-100 font-sans text-stone-700 antialiased">
+  <a href="#browse" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-brand-800 focus:px-5 focus:py-2.5 focus:text-sm focus:font-semibold focus:text-white">Skip to helpers</a>
+  <noscript>
+    <div class="bg-amber-100 px-5 py-3 text-center text-sm text-amber-900">This demo needs JavaScript enabled to show helper profiles and chat.</div>
+  </noscript>
+
+  <!-- ================= NAV ================= -->
+  <header id="site-header" class="sticky top-0 z-40 border-b border-stone-900/5 bg-cream-100/85 backdrop-blur-xl transition-shadow">
+    <div class="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-5 sm:h-20 sm:px-8">
+      <a href="#top" class="flex items-center gap-2.5" aria-label="GharSeva home">
+        <span class="grid h-10 w-10 place-items-center rounded-2xl bg-brand-800 text-cream-50 shadow-soft ring-1 ring-inset ring-white/10">
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3.5 11 12 4l8.5 7" /><path d="M6 9.8V20h12V9.8" /><path d="m9.2 14.6 2 2 3.8-4.2" />
+          </svg>
+        </span>
+        <span class="flex flex-col leading-none">
+          <span class="font-display text-xl font-semibold tracking-tight text-ink">GharSeva</span>
+          <span class="mt-1 hidden text-[9px] font-semibold uppercase tracking-[0.22em] text-stone-400 sm:block">Neighbourhood help</span>
+        </span>
+      </a>
+
+      <nav class="hidden items-center gap-1 lg:flex" aria-label="Primary">
+        <a href="#browse" class="rounded-full px-4 py-2 text-sm font-medium text-stone-600 transition hover:bg-white hover:text-ink">Find help</a>
+        <a href="#services" class="rounded-full px-4 py-2 text-sm font-medium text-stone-600 transition hover:bg-white hover:text-ink">Services</a>
+        <a href="#how-it-works" class="rounded-full px-4 py-2 text-sm font-medium text-stone-600 transition hover:bg-white hover:text-ink">How it works</a>
+        <a href="#workers" class="rounded-full px-4 py-2 text-sm font-medium text-stone-600 transition hover:bg-white hover:text-ink">For workers</a>
+      </nav>
+
+      <div class="hidden items-center gap-2 lg:flex">
+        <button type="button" data-open-list class="inline-flex h-10 items-center gap-1.5 rounded-full bg-brand-800 px-5 text-sm font-semibold text-white shadow-soft transition hover:-translate-y-0.5 hover:bg-brand-900">
+          List yourself
+          <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+        </button>
+      </div>
+
+      <button id="menu-toggle" type="button" class="grid h-10 w-10 place-items-center rounded-full border border-stone-900/10 bg-white/60 text-ink lg:hidden" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
+        <svg id="icon-menu" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg>
+        <svg id="icon-x" class="hidden h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12"/><path d="M18 6 6 18"/></svg>
+      </button>
+    </div>
+
+    <div id="mobile-menu" class="hidden border-t border-stone-900/5 bg-cream-100/95 backdrop-blur-xl lg:hidden">
+      <nav class="mx-auto flex max-w-7xl flex-col gap-1 px-5 py-4" aria-label="Mobile">
+        <a href="#browse" class="rounded-xl px-3 py-2.5 text-sm font-medium text-stone-700 hover:bg-white">Find help</a>
+        <a href="#services" class="rounded-xl px-3 py-2.5 text-sm font-medium text-stone-700 hover:bg-white">Services</a>
+        <a href="#how-it-works" class="rounded-xl px-3 py-2.5 text-sm font-medium text-stone-700 hover:bg-white">How it works</a>
+        <a href="#workers" class="rounded-xl px-3 py-2.5 text-sm font-medium text-stone-700 hover:bg-white">For workers</a>
+        <a href="#faq" class="rounded-xl px-3 py-2.5 text-sm font-medium text-stone-700 hover:bg-white">FAQs</a>
+        <button type="button" data-open-list class="mt-2 inline-flex h-11 items-center justify-center rounded-full bg-brand-800 px-5 text-sm font-semibold text-white">List yourself — it's free</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ================= HERO ================= -->
+    <section class="relative overflow-hidden">
+      <div class="pointer-events-none absolute inset-0 -z-10">
+        <div class="absolute -top-32 right-[-12%] h-[440px] w-[440px] rounded-full bg-brand-200/45 blur-3xl"></div>
+        <div class="absolute left-[-10%] top-48 h-80 w-80 rounded-full bg-clay-300/35 blur-3xl"></div>
+        <div class="dot-grid absolute inset-0 opacity-70"></div>
+      </div>
+
+      <div class="mx-auto grid max-w-7xl items-center gap-14 px-5 pb-16 pt-10 sm:px-8 sm:pb-24 sm:pt-16 lg:grid-cols-12 lg:gap-6 lg:pb-28 lg:pt-20">
+        <div class="lg:col-span-6">
+          <span class="reveal inline-flex items-center gap-2 rounded-full border border-brand-200 bg-white/75 px-3 py-1 text-[11px] font-semibold text-brand-800 shadow-sm backdrop-blur">
+            <span class="relative flex h-1.5 w-1.5">
+              <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-brand-500 opacity-75"></span>
+              <span class="relative inline-flex h-1.5 w-1.5 rounded-full bg-brand-600"></span>
+            </span>
+            Serving 40+ neighbourhoods
+          </span>
+
+          <h1 class="reveal mt-6 font-display text-[2.6rem] font-medium leading-[1.04] tracking-[-0.02em] text-ink sm:text-6xl lg:text-[4rem]">
+            Trusted household help,
+            <span class="italic text-brand-700">right around the corner.</span>
+          </h1>
+
+          <p class="reveal mt-6 max-w-xl text-base leading-relaxed text-stone-600 sm:text-lg">
+            Find verified maids, cooks, cleaners and caregivers in your own neighbourhood. Compare real rates, read reviews and chat directly — no agency fees, no guesswork.
+          </p>
+
+          <form id="hero-search" class="reveal mt-8 rounded-3xl border border-stone-900/5 bg-white p-2 shadow-soft sm:flex sm:items-center sm:gap-1" role="search" aria-label="Find household help">
+            <div class="relative flex-1 sm:max-w-[190px]">
+              <label for="hero-service" class="sr-only">Service needed</label>
+              <select id="hero-service" class="select-clean h-12 w-full cursor-pointer rounded-2xl border-0 bg-transparent px-3 text-sm font-semibold text-ink focus:outline-none focus:ring-2 focus:ring-brand-500/25">
+                <option value="All services">All services</option>
+              </select>
+            </div>
+            <div class="hidden h-8 w-px bg-stone-200 sm:block"></div>
+            <div class="relative mt-2 flex-1 sm:mt-0">
+              <label for="hero-area" class="sr-only">Your locality</label>
+              <svg class="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-stone-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.6"/></svg>
+              <input id="hero-area" type="text" list="area-suggestions" placeholder="Your locality, e.g. Green Park" autocomplete="off" class="h-12 w-full rounded-2xl border-0 bg-transparent pl-10 pr-3 text-sm font-medium text-ink placeholder:font-normal placeholder:text-stone-400 focus:outline-none focus:ring-2 focus:ring-brand-500/25" />
+            </div>
+            <button type="submit" class="mt-2 inline-flex h-12 w-full items-center justify-center gap-2 rounded-2xl bg-brand-800 px-6 text-sm font-semibold text-white shadow-soft transition hover:bg-brand-900 sm:mt-0 sm:w-auto">
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+              Search
+            </button>
+          </form>
+
+          <div class="reveal mt-5 flex flex-wrap items-center gap-x-2 gap-y-1.5 text-xs text-stone-500">
+            <span class="font-medium text-stone-400">Popular:</span>
+            <button type="button" data-service-filter="Cleaning" class="font-medium underline-offset-4 transition hover:text-brand-700 hover:underline">Cleaning</button>
+            <span class="text-stone-300">·</span>
+            <button type="button" data-service-filter="Cooking" class="font-medium underline-offset-4 transition hover:text-brand-700 hover:underline">Cooking</button>
+            <span class="text-stone-300">·</span>
+            <button type="button" data-service-filter="Childcare" class="font-medium underline-offset-4 transition hover:text-brand-700 hover:underline">Childcare</button>
+          </div>
+
+          <div class="reveal mt-9 flex flex-wrap items-center gap-4">
+            <div class="flex -space-x-2.5">
+              <span class="grid h-9 w-9 place-items-center rounded-full bg-gradient-to-br from-brand-400 to-brand-600 text-[11px] font-semibold text-white ring-2 ring-cream-100">AS</span>
+              <span class="grid h-9 w-9 place-items-center rounded-full bg-gradient-to-br from-amber-400 to-orange-600 text-[11px] font-semibold text-white ring-2 ring-cream-100">LR</span>
+              <span class="grid h-9 w-9 place-items-center rounded-full bg-gradient-to-br from-rose-400 to-pink-600 text-[11px] font-semibold text-white ring-2 ring-cream-100">MK</span>
+              <span class="grid h-9 w-9 place-items-center rounded-full bg-cream-200 text-[10px] font-semibold text-stone-500 ring-2 ring-cream-100">+2k</span>
+            </div>
+            <div>
+              <div class="flex items-center gap-1 text-amber-500" aria-label="Rated 4.8 out of 5">
+                <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg>
+                <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg>
+                <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg>
+                <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg>
+                <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg>
+                <span class="ml-1 text-xs font-semibold text-ink">4.8</span>
+              </div>
+              <p class="mt-0.5 text-xs text-stone-500">Loved by 2,400+ families this month</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="reveal relative mx-auto w-full max-w-md lg:col-span-6 lg:mt-0 lg:max-w-none lg:pl-6">
+          <div class="absolute -inset-6 -z-10 rounded-[3rem] bg-gradient-to-br from-brand-200/70 via-cream-50 to-clay-300/40 blur-2xl"></div>
+          <div class="relative rounded-[2rem] border border-stone-900/5 bg-white p-5 shadow-lift sm:p-6">
+            <div class="flex items-center justify-between gap-3">
+              <span class="inline-flex items-center gap-1.5 rounded-full bg-brand-50 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.12em] text-brand-700 ring-1 ring-inset ring-brand-600/10">
+                <svg class="h-3 w-3" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg>
+                Top rated this week
+              </span>
+              <span class="text-[11px] font-medium text-stone-400">2 min away</span>
+            </div>
+            <div class="mt-5 flex items-start gap-4">
+              <div class="grid h-16 w-16 shrink-0 place-items-center rounded-2xl bg-gradient-to-br from-brand-400 to-brand-600 font-display text-2xl font-semibold text-white shadow-soft">AS</div>
+              <div class="min-w-0">
+                <div class="flex items-center gap-1.5">
+                  <h2 class="truncate text-lg font-semibold text-ink">Anita Sharma</h2>
+                  <span class="shrink-0 text-brand-600" title="Verified profile">
+                    <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.2l2.3 1.7 2.8-.2 1 2.7 2.4 1.5-.7 2.7.7 2.7-2.4 1.5-1 2.7-2.8-.2L12 21.8l-2.3-1.7-2.8.2-1-2.7-2.4-1.5.7-2.7-.7-2.7 2.4-1.5 1-2.7 2.8.2L12 2.2z"/><path d="m8.6 12.2 2.2 2.2 4.5-4.6" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </span>
+                </div>
+                <p class="text-sm text-stone-500">Home cleaning · 6 yrs experience</p>
+                <div class="mt-2 flex flex-wrap items-center gap-2 text-[11px]">
+                  <span class="inline-flex items-center gap-1 rounded-full bg-cream-100 px-2.5 py-1 font-semibold text-ink">
+                    <svg class="h-3 w-3 text-amber-500" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg>
+                    4.9 <span class="font-medium text-stone-400">(128)</span>
+                  </span>
+                  <span class="inline-flex items-center gap-1 text-stone-500">
+                    <svg class="h-3.5 w-3.5 text-stone-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.6"/></svg>
+                    Green Park
+                  </span>
+                </div>
+              </div>
+            </div>
+            <p class="mt-4 text-sm leading-relaxed text-stone-600">"Reliable daily cleaning with a focus on kitchens and bathrooms. I bring my own supplies and am comfortable with pets."</p>
+            <div class="mt-5 flex items-center justify-between gap-3 rounded-2xl bg-cream-50 px-4 py-3">
+              <div>
+                <p class="text-[10px] font-semibold uppercase tracking-[0.14em] text-stone-400">Starting at</p>
+                <p class="mt-0.5 font-display text-xl font-semibold text-ink">₹450 <span class="font-sans text-xs font-medium text-stone-500">/ visit</span></p>
+              </div>
+              <div class="flex items-center gap-2">
+                <button type="button" data-chat="h-anita" aria-label="Chat with Anita Sharma" class="inline-flex h-9 items-center gap-1.5 rounded-full bg-brand-800 px-3.5 text-xs font-semibold text-white transition hover:bg-brand-900">
+                  <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.3 8.8 8.8 0 0 1-3.8-.9L3 20l1.2-5.1a8 8 0 0 1-.7-3.4A8.4 8.4 0 0 1 12 3.2a8.4 8.4 0 0 1 9 8.3Z"/></svg>
+                  Chat
+                </button>
+                <button type="button" data-contact="h-anita" class="inline-flex h-9 items-center rounded-full border border-stone-200 bg-white px-3.5 text-xs font-semibold text-stone-700 transition hover:bg-cream-50">Details</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="animate-float absolute -left-5 bottom-16 hidden max-w-[200px] rounded-2xl rounded-bl-sm border border-stone-900/5 bg-white p-3 shadow-lift sm:block lg:-left-10">
+            <p class="text-[11px] font-medium leading-snug text-stone-600">"Can you come tomorrow at 10?"</p>
+            <div class="mt-2 flex items-center gap-1.5 text-[10px] font-semibold text-brand-700">
+              <span class="grid h-4 w-4 place-items-center rounded-full bg-brand-100">
+                <svg class="h-2.5 w-2.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg>
+              </span>
+              Reply sent
+            </div>
+          </div>
+
+          <div class="absolute -right-3 top-20 hidden items-center gap-2 rounded-2xl border border-stone-900/5 bg-white px-3.5 py-2.5 shadow-lift sm:flex">
+            <span class="grid h-8 w-8 place-items-center rounded-xl bg-brand-50 text-brand-700">
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v6c0 4.4 3 7.4 7 9 4-1.6 7-4.6 7-9V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></svg>
+            </span>
+            <div>
+              <p class="text-[11px] font-semibold text-ink">ID verified</p>
+              <p class="text-[10px] text-stone-400">Phone checked</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= STATS ================= -->
+    <section class="border-y border-stone-900/5 bg-white/60">
+      <div class="mx-auto grid max-w-7xl grid-cols-2 gap-y-8 px-5 py-9 sm:px-8 md:grid-cols-4 md:divide-x md:divide-stone-900/5 md:py-10">
+        <div class="px-2 text-center md:px-6">
+          <p class="font-display text-3xl font-semibold text-ink sm:text-4xl">2,400+</p>
+          <p class="mt-1 text-xs font-medium text-stone-500 sm:text-sm">families matched</p>
+        </div>
+        <div class="px-2 text-center md:px-6">
+          <p class="font-display text-3xl font-semibold text-ink sm:text-4xl">850+</p>
+          <p class="mt-1 text-xs font-medium text-stone-500 sm:text-sm">verified helpers</p>
+        </div>
+        <div class="px-2 text-center md:px-6">
+          <p class="font-display text-3xl font-semibold text-ink sm:text-4xl">40+</p>
+          <p class="mt-1 text-xs font-medium text-stone-500 sm:text-sm">neighbourhoods</p>
+        </div>
+        <div class="px-2 text-center md:px-6">
+          <p class="font-display text-3xl font-semibold text-ink sm:text-4xl">4.8<span class="text-lg text-stone-400">/5</span></p>
+          <p class="mt-1 text-xs font-medium text-stone-500 sm:text-sm">average rating</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SERVICES ================= -->
+    <section id="services" class="scroll-mt-24 py-20 sm:py-28">
+      <div class="mx-auto max-w-7xl px-5 sm:px-8">
+        <div class="reveal flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
+          <div class="max-w-2xl">
+            <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-brand-700">What families need</p>
+            <h2 class="mt-3 font-display text-3xl font-medium leading-tight tracking-[-0.01em] text-ink sm:text-4xl lg:text-[2.9rem]">Every kind of help, close to home.</h2>
+            <p class="mt-4 text-base leading-relaxed text-stone-600">From weekly cleaning to daily meals — find someone who already knows your neighbourhood and your routine.</p>
+          </div>
+          <a href="#browse" class="group inline-flex shrink-0 items-center gap-1.5 text-sm font-semibold text-brand-700">
+            Browse all helpers
+            <svg class="h-4 w-4 transition-transform group-hover:translate-x-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+          </a>
+        </div>
+
+        <div class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <button type="button" data-service-filter="Cleaning" class="group reveal flex h-full flex-col rounded-3xl border border-stone-900/5 bg-white p-6 text-left shadow-soft transition duration-300 hover:-translate-y-1 hover:border-brand-600/20 hover:shadow-lift">
+            <div class="flex items-center justify-between">
+              <span class="grid h-12 w-12 place-items-center rounded-2xl bg-sky-50 text-sky-600 transition duration-300 group-hover:scale-105">
+                <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 3.5h4v3h-4z"/><path d="M8 6.5h7l1.5 3.2V19a2 2 0 0 1-2 2h-6a2 2 0 0 1-2-2V9.7L8 6.5Z"/><path d="M13.5 3.5h3L19 7"/><path d="M9.5 12h5"/></svg>
+              </span>
+              <svg class="h-4 w-4 text-stone-300 transition group-hover:text-brand-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M9 7h8v8"/></svg>
+            </div>
+            <h3 class="mt-5 text-lg font-semibold text-ink">Cleaning</h3>
+            <p class="mt-2 flex-1 text-sm leading-relaxed text-stone-500">Deep cleans, regular upkeep and move-out scrubs.</p>
+            <p class="mt-5 text-xs font-semibold text-stone-400">From <span class="text-brand-700">₹450 / visit</span></p>
+          </button>
+
+          <button type="button" data-service-filter="Cooking" class="group reveal flex h-full flex-col rounded-3xl border border-stone-900/5 bg-white p-6 text-left shadow-soft transition duration-300 hover:-translate-y-1 hover:border-brand-600/20 hover:shadow-lift">
+            <div class="flex items-center justify-between">
+              <span class="grid h-12 w-12 place-items-center rounded-2xl bg-amber-50 text-amber-600 transition duration-300 group-hover:scale-105">
+                <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h16"/><path d="M5.5 10v7.5A3.5 3.5 0 0 0 9 21h6a3.5 3.5 0 0 0 3.5-3.5V10"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><path d="M8.5 3.5v1"/><path d="M15.5 3.5v1"/></svg>
+              </span>
+              <svg class="h-4 w-4 text-stone-300 transition group-hover:text-brand-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M9 7h8v8"/></svg>
+            </div>
+            <h3 class="mt-5 text-lg font-semibold text-ink">Cooking</h3>
+            <p class="mt-2 flex-1 text-sm leading-relaxed text-stone-500">Daily meals, tiffin prep and small party menus.</p>
+            <p class="mt-5 text-xs font-semibold text-stone-400">From <span class="text-brand-700">₹350 / visit</span></p>
+          </button>
+
+          <button type="button" data-service-filter="Childcare" class="group reveal flex h-full flex-col rounded-3xl border border-stone-900/5 bg-white p-6 text-left shadow-soft transition duration-300 hover:-translate-y-1 hover:border-brand-600/20 hover:shadow-lift">
+            <div class="flex items-center justify-between">
+              <span class="grid h-12 w-12 place-items-center rounded-2xl bg-rose-50 text-rose-600 transition duration-300 group-hover:scale-105">
+                <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 12h.01"/><path d="M15 12h.01"/><path d="M10 16c.5.3 1.2.5 2 .5s1.5-.2 2-.5"/><path d="M19 6.3a9 9 0 0 1 1.8 3.9 2 2 0 0 1 0 3.6 9 9 0 0 1-17.6 0 2 2 0 0 1 0-3.5A9 9 0 0 1 5 6.3"/><path d="M12 3v3"/></svg>
+              </span>
+              <svg class="h-4 w-4 text-stone-300 transition group-hover:text-brand-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M9 7h8v8"/></svg>
+            </div>
+            <h3 class="mt-5 text-lg font-semibold text-ink">Childcare</h3>
+            <p class="mt-2 flex-1 text-sm leading-relaxed text-stone-500">Patient, attentive care for infants and school kids.</p>
+            <p class="mt-5 text-xs font-semibold text-stone-400">From <span class="text-brand-700">₹60 / hr</span></p>
+          </button>
+
+          <button type="button" data-service-filter="Elder Care" class="group reveal flex h-full flex-col rounded-3xl border border-stone-900/5 bg-white p-6 text-left shadow-soft transition duration-300 hover:-translate-y-1 hover:border-brand-600/20 hover:shadow-lift">
+            <div class="flex items-center justify-between">
+              <span class="grid h-12 w-12 place-items-center rounded-2xl bg-violet-50 text-violet-600 transition duration-300 group-hover:scale-105">
+                <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.5-1.5 2-3.2 2-4.5A3.5 3.5 0 0 0 17.5 6c-1.6 0-2.8.8-3.5 2-.7-1.2-1.9-2-3.5-2A3.5 3.5 0 0 0 7 9.5c0 1.3.5 3 2 4.5l5 5 5-5Z"/></svg>
+              </span>
+              <svg class="h-4 w-4 text-stone-300 transition group-hover:text-brand-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M9 7h8v8"/></svg>
+            </div>
+            <h3 class="mt-5 text-lg font-semibold text-ink">Elder Care</h3>
+            <p class="mt-2 flex-1 text-sm leading-relaxed text-stone-500">Companionship and daily assistance, with dignity.</p>
+            <p class="mt-5 text-xs font-semibold text-stone-400">From <span class="text-brand-700">₹70 / hr</span></p>
+          </button>
+
+          <button type="button" data-service-filter="Laundry" class="group reveal flex h-full flex-col rounded-3xl border border-stone-900/5 bg-white p-6 text-left shadow-soft transition duration-300 hover:-translate-y-1 hover:border-brand-600/20 hover:shadow-lift">
+            <div class="flex items-center justify-between">
+              <span class="grid h-12 w-12 place-items-center rounded-2xl bg-cyan-50 text-cyan-600 transition duration-300 group-hover:scale-105">
+                <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4 12 6.5 9 4 4.5 6.2a1.5 1.5 0 0 0-.7 1.9l1.7 3.6 2.5-1.2V20h8v-9.5l2.5 1.2 1.7-3.6a1.5 1.5 0 0 0-.7-1.9L15 4Z"/></svg>
+              </span>
+              <svg class="h-4 w-4 text-stone-300 transition group-hover:text-brand-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M9 7h8v8"/></svg>
+            </div>
+            <h3 class="mt-5 text-lg font-semibold text-ink">Laundry</h3>
+            <p class="mt-2 flex-1 text-sm leading-relaxed text-stone-500">Washing, drying, ironing and folding at your door.</p>
+            <p class="mt-5 text-xs font-semibold text-stone-400">From <span class="text-brand-700">₹40 / hr</span></p>
+          </button>
+
+          <button type="button" data-service-filter="Pet Care" class="group reveal flex h-full flex-col rounded-3xl border border-stone-900/5 bg-white p-6 text-left shadow-soft transition duration-300 hover:-translate-y-1 hover:border-brand-600/20 hover:shadow-lift">
+            <div class="flex items-center justify-between">
+              <span class="grid h-12 w-12 place-items-center rounded-2xl bg-lime-50 text-lime-600 transition duration-300 group-hover:scale-105">
+                <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="10" r="1.6"/><circle cx="10" cy="6.5" r="1.6"/><circle cx="14" cy="6.5" r="1.6"/><circle cx="18" cy="10" r="1.6"/><path d="M12 12c-2.8 0-5 2-5 4.2 0 1.6 1.4 2.8 3 2.8.8 0 1.4-.3 2-.3s1.2.3 2 .3c1.6 0 3-1.2 3-2.8 0-2.2-2.2-4.2-5-4.2Z"/></svg>
+              </span>
+              <svg class="h-4 w-4 text-stone-300 transition group-hover:text-brand-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M9 7h8v8"/></svg>
+            </div>
+            <h3 class="mt-5 text-lg font-semibold text-ink">Pet Care</h3>
+            <p class="mt-2 flex-1 text-sm leading-relaxed text-stone-500">Feeding, walks and company while you're away.</p>
+            <p class="mt-5 text-xs font-semibold text-stone-400">From <span class="text-brand-700">₹300 / visit</span></p>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= HOW IT WORKS ================= -->
+    <section id="how-it-works" class="scroll-mt-24 border-y border-stone-900/5 bg-white/50 py-20 sm:py-28">
+      <div class="mx-auto max-w-7xl px-5 sm:px-8">
+        <div class="reveal max-w-2xl">
+          <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-brand-700">Simple by design</p>
+          <h2 class="mt-3 font-display text-3xl font-medium leading-tight tracking-[-0.01em] text-ink sm:text-4xl lg:text-[2.9rem]">Help in three easy steps.</h2>
+          <p class="mt-4 text-base leading-relaxed text-stone-600">No agencies, no phone tag, no surprise commissions. Just neighbours connecting with neighbours.</p>
+        </div>
+        <div class="mt-12 grid gap-4 md:grid-cols-3">
+          <div class="reveal relative rounded-3xl border border-stone-900/5 bg-white p-7 shadow-soft">
+            <div class="flex items-center justify-between">
+              <span class="font-display text-4xl font-medium text-brand-200">01</span>
+              <span class="grid h-11 w-11 place-items-center rounded-2xl bg-brand-50 text-brand-700">
+                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+              </span>
+            </div>
+            <h3 class="mt-6 text-lg font-semibold text-ink">Search your locality</h3>
+            <p class="mt-2 text-sm leading-relaxed text-stone-500">Choose a service and type your area. See helpers who actually work nearby — not a call centre three towns over.</p>
+          </div>
+          <div class="reveal relative rounded-3xl border border-stone-900/5 bg-white p-7 shadow-soft" style="transition-delay:80ms">
+            <div class="flex items-center justify-between">
+              <span class="font-display text-4xl font-medium text-brand-200">02</span>
+              <span class="grid h-11 w-11 place-items-center rounded-2xl bg-brand-50 text-brand-700">
+                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7h8"/><path d="M8 12h5"/><path d="M8 17h3"/><rect x="3" y="4" width="18" height="16" rx="3"/></svg>
+              </span>
+            </div>
+            <h3 class="mt-6 text-lg font-semibold text-ink">Compare real profiles</h3>
+            <p class="mt-2 text-sm leading-relaxed text-stone-500">Check rates, experience, availability and reviews from families around you before you reach out.</p>
+          </div>
+          <div class="reveal relative rounded-3xl border border-stone-900/5 bg-white p-7 shadow-soft" style="transition-delay:160ms">
+            <div class="flex items-center justify-between">
+              <span class="font-display text-4xl font-medium text-brand-200">03</span>
+              <span class="grid h-11 w-11 place-items-center rounded-2xl bg-brand-50 text-brand-700">
+                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.3 8.8 8.8 0 0 1-3.8-.9L3 20l1.2-5.1a8 8 0 0 1-.7-3.4A8.4 8.4 0 0 1 12 3.2a8.4 8.4 0 0 1 9 8.3Z"/></svg>
+              </span>
+            </div>
+            <h3 class="mt-6 text-lg font-semibold text-ink">Connect directly</h3>
+            <p class="mt-2 text-sm leading-relaxed text-stone-500">Chat or call, agree on a time and get help without agency fees or middlemen taking a cut.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= BROWSE ================= -->
+    <section id="browse" class="scroll-mt-24 py-20 sm:py-28">
+      <div class="mx-auto max-w-7xl px-5 sm:px-8">
+        <div class="reveal max-w-2xl">
+          <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-brand-700">Near you</p>
+          <h2 class="mt-3 font-display text-3xl font-medium leading-tight tracking-[-0.01em] text-ink sm:text-4xl lg:text-[2.9rem]">Helpers in your neighbourhood.</h2>
+          <p class="mt-4 text-base leading-relaxed text-stone-600">Browse profiles, check charges and start a conversation. New helpers join every week.</p>
+        </div>
+
+        <div class="reveal mt-9 rounded-3xl border border-stone-900/5 bg-white p-3 shadow-soft">
+          <div class="grid gap-2 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1fr]">
+            <div class="relative">
+              <label for="filter-search" class="sr-only">Search helpers</label>
+              <svg class="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-stone-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+              <input id="filter-search" type="search" placeholder="Search by name, service or area" autocomplete="off" class="h-11 w-full rounded-2xl border border-stone-200 bg-cream-50 pl-10 pr-3 text-sm text-ink placeholder:text-stone-400 focus:border-brand-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-500/20" />
+            </div>
+            <div>
+              <label for="filter-service" class="sr-only">Filter by service</label>
+              <select id="filter-service" class="select-clean h-11 w-full cursor-pointer rounded-2xl border border-stone-200 bg-cream-50 px-3 text-sm font-medium text-stone-700 focus:border-brand-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-500/20">
+                <option value="All services">All services</option>
+              </select>
+            </div>
+            <div>
+              <label for="filter-area" class="sr-only">Filter by area</label>
+              <select id="filter-area" class="select-clean h-11 w-full cursor-pointer rounded-2xl border border-stone-200 bg-cream-50 px-3 text-sm font-medium text-stone-700 focus:border-brand-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-500/20">
+                <option value="All areas">All areas</option>
+              </select>
+            </div>
+            <div>
+              <label for="filter-sort" class="sr-only">Sort helpers</label>
+              <select id="filter-sort" class="select-clean h-11 w-full cursor-pointer rounded-2xl border border-stone-200 bg-cream-50 px-3 text-sm font-medium text-stone-700 focus:border-brand-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-500/20">
+                <option value="recommended">Recommended</option>
+                <option value="rating">Top rated</option>
+                <option value="rate-asc">Price: low to high</option>
+                <option value="rate-desc">Price: high to low</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-4 flex items-center justify-between gap-3 px-1">
+          <p id="results-count" class="text-xs font-medium text-stone-500" aria-live="polite">9 helpers near you</p>
+          <button id="clear-filters" type="button" class="hidden text-xs font-semibold text-brand-700 underline-offset-4 hover:underline">Clear filters</button>
+        </div>
+
+        <div id="helpers-grid" class="mt-4 grid gap-5 sm:grid-cols-2 xl:grid-cols-3"></div>
+
+        <datalist id="area-suggestions"></datalist>
+      </div>
+    </section>
+
+    <!-- ================= FOR WORKERS ================= -->
+    <section id="workers" class="scroll-mt-24 pb-4">
+      <div class="mx-auto max-w-7xl px-5 sm:px-8">
+        <div class="relative rounded-[2.5rem] bg-brand-950 px-6 py-14 text-cream-50 shadow-lift sm:px-12 lg:px-16 lg:py-20">
+          <div class="pointer-events-none absolute inset-0 overflow-hidden rounded-[2.5rem]">
+            <div class="absolute -right-24 -top-24 h-80 w-80 rounded-full bg-brand-700/40 blur-3xl"></div>
+            <div class="absolute -bottom-32 left-1/3 h-72 w-72 rounded-full bg-clay-400/20 blur-3xl"></div>
+            <div class="absolute inset-0 opacity-[0.07]" style="background-image:radial-gradient(#FAF6EF 1px, transparent 1px);background-size:24px 24px"></div>
+          </div>
+
+          <div class="relative grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
+            <div class="reveal">
+              <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-brand-300">For household workers</p>
+              <h2 class="mt-3 font-display text-3xl font-medium leading-tight tracking-[-0.01em] sm:text-4xl lg:text-[2.9rem]">Your skills deserve to be found.</h2>
+              <p class="mt-4 max-w-lg text-base leading-relaxed text-cream-200/80">Create a free profile, set your own rates and let families nearby reach you directly. No agency cuts, no waiting for someone else to find you work.</p>
+              <ul class="mt-7 space-y-3.5">
+                <li class="flex items-start gap-3 text-sm text-cream-100/90">
+                  <span class="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-brand-700 text-brand-100"><svg class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg></span>
+                  Free profile — keep 100% of what you earn.
+                </li>
+                <li class="flex items-start gap-3 text-sm text-cream-100/90">
+                  <span class="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-brand-700 text-brand-100"><svg class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg></span>
+                  Get discovered by locality, service and availability.
+                </li>
+                <li class="flex items-start gap-3 text-sm text-cream-100/90">
+                  <span class="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-brand-700 text-brand-100"><svg class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg></span>
+                  You decide your charges and working hours.
+                </li>
+                <li class="flex items-start gap-3 text-sm text-cream-100/90">
+                  <span class="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-brand-700 text-brand-100"><svg class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg></span>
+                  Chat with families before you commit.
+                </li>
+              </ul>
+              <div class="mt-8 flex flex-wrap items-center gap-3">
+                <button type="button" data-open-list class="inline-flex h-11 items-center gap-1.5 rounded-full bg-cream-50 px-6 text-sm font-semibold text-brand-950 shadow-soft transition hover:bg-white">
+                  Create your free profile
+                  <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+                </button>
+                <a href="#how-it-works" class="text-sm font-medium text-cream-200/80 underline-offset-4 transition hover:text-white hover:underline">See how it works</a>
+              </div>
+            </div>
+
+            <div class="relative mx-auto w-full max-w-md lg:mx-0 lg:ml-auto">
+              <div class="rounded-[1.75rem] border border-white/10 bg-white p-5 text-ink shadow-lift sm:p-6 sm:pb-20">
+                <div class="flex items-center justify-between">
+                  <p class="text-sm font-semibold text-ink">Your public profile</p>
+                  <span class="inline-flex items-center gap-1.5 rounded-full bg-brand-50 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-brand-700 ring-1 ring-inset ring-brand-600/10">
+                    <span class="h-1.5 w-1.5 rounded-full bg-brand-500"></span> Live
+                  </span>
+                </div>
+                <div class="mt-5 flex items-center gap-3.5">
+                  <div class="grid h-14 w-14 place-items-center rounded-2xl bg-gradient-to-br from-amber-400 to-orange-600 font-display text-xl font-semibold text-white">LR</div>
+                  <div>
+                    <div class="flex items-center gap-1.5">
+                      <p class="font-semibold text-ink">Lakshmi Rao</p>
+                      <span class="text-brand-600"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.2l2.3 1.7 2.8-.2 1 2.7 2.4 1.5-.7 2.7.7 2.7-2.4 1.5-1 2.7-2.8-.2L12 21.8l-2.3-1.7-2.8.2-1-2.7-2.4-1.5.7-2.7-.7-2.7 2.4-1.5 1-2.7 2.8.2L12 2.2z"/><path d="m8.6 12.2 2.2 2.2 4.5-4.6" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                    </div>
+                    <p class="text-xs text-stone-500">Cook · Sector 15</p>
+                  </div>
+                  <span class="ml-auto inline-flex items-center gap-1 rounded-full bg-cream-100 px-2.5 py-1 text-[11px] font-semibold text-ink">
+                    <svg class="h-3 w-3 text-amber-500" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg> 4.8
+                  </span>
+                </div>
+                <div class="mt-5 space-y-2.5 rounded-2xl bg-cream-50 p-4">
+                  <div class="flex items-center gap-2 text-xs text-stone-600"><span class="grid h-4 w-4 place-items-center rounded-full bg-brand-100 text-brand-700"><svg class="h-2.5 w-2.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg></span> Services &amp; rates added</div>
+                  <div class="flex items-center gap-2 text-xs text-stone-600"><span class="grid h-4 w-4 place-items-center rounded-full bg-brand-100 text-brand-700"><svg class="h-2.5 w-2.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg></span> Availability updated</div>
+                  <div class="flex items-center gap-2 text-xs text-stone-600"><span class="grid h-4 w-4 place-items-center rounded-full bg-brand-100 text-brand-700"><svg class="h-2.5 w-2.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg></span> Address &amp; locality confirmed</div>
+                </div>
+                <div class="mt-4">
+                  <div class="flex items-center justify-between text-[11px] font-medium text-stone-500"><span>Profile strength</span><span class="font-semibold text-brand-700">90%</span></div>
+                  <div class="mt-1.5 h-1.5 overflow-hidden rounded-full bg-cream-200"><div class="h-full w-[90%] rounded-full bg-brand-600"></div></div>
+                </div>
+              </div>
+              <div class="absolute -bottom-6 -left-4 hidden max-w-[230px] rounded-2xl border border-stone-900/5 bg-white p-3.5 shadow-lift sm:block">
+                <div class="flex items-center gap-2">
+                  <span class="grid h-7 w-7 place-items-center rounded-full bg-brand-100 text-brand-700"><svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.3 8.8 8.8 0 0 1-3.8-.9L3 20l1.2-5.1a8 8 0 0 1-.7-3.4A8.4 8.4 0 0 1 12 3.2a8.4 8.4 0 0 1 9 8.3Z"/></svg></span>
+                  <p class="text-[11px] font-semibold text-ink">New message · Priya</p>
+                </div>
+                <p class="mt-2 text-[11px] leading-snug text-stone-500">"Are you free on Saturday morning?"</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TESTIMONIALS ================= -->
+    <section id="reviews" class="scroll-mt-24 py-20 sm:py-28">
+      <div class="mx-auto max-w-7xl px-5 sm:px-8">
+        <div class="reveal max-w-2xl">
+          <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-brand-700">Kind words</p>
+          <h2 class="mt-3 font-display text-3xl font-medium leading-tight tracking-[-0.01em] text-ink sm:text-4xl lg:text-[2.9rem]">Families and helpers, both at home.</h2>
+          <p class="mt-4 text-base leading-relaxed text-stone-600">Real stories from people who found each other through the neighbourhood.</p>
+        </div>
+
+        <div class="mt-10 grid gap-4 md:grid-cols-3">
+          <figure class="reveal flex h-full flex-col rounded-3xl border border-stone-900/5 bg-white p-7 shadow-soft">
+            <div class="flex items-center gap-0.5 text-amber-500" aria-label="5 out of 5 stars">
+              <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg>
+              <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg>
+              <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg>
+              <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg>
+              <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg>
+            </div>
+            <blockquote class="mt-5 flex-1 text-sm leading-relaxed text-stone-600">"I found a cleaner two streets away within a day. She's been with us for eight months now — reliable, kind and fairly priced."</blockquote>
+            <figcaption class="mt-6 flex items-center gap-3 border-t border-stone-900/5 pt-5">
+              <span class="grid h-10 w-10 place-items-center rounded-full bg-gradient-to-br from-brand-400 to-brand-600 text-xs font-semibold text-white">PM</span>
+              <div><p class="text-sm font-semibold text-ink">Priya Mehta</p><p class="text-xs text-stone-500">Green Park</p></div>
+            </figcaption>
+          </figure>
+
+          <figure class="reveal flex h-full flex-col rounded-3xl border border-stone-900/5 bg-white p-7 shadow-soft" style="transition-delay:80ms">
+            <div class="flex items-center gap-0.5 text-amber-500" aria-label="5 out of 5 stars">
+              <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg>
+              <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg>
+              <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg>
+              <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg>
+              <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg>
+            </div>
+            <blockquote class="mt-5 flex-1 text-sm leading-relaxed text-stone-600">"I used to depend on word of mouth for work. Now I set my own rates and families message me directly. It's changed my month."</blockquote>
+            <figcaption class="mt-6 flex items-center gap-3 border-t border-stone-900/5 pt-5">
+              <span class="grid h-10 w-10 place-items-center rounded-full bg-gradient-to-br from-amber-400 to-orange-600 text-xs font-semibold text-white">LR</span>
+              <div><p class="text-sm font-semibold text-ink">Lakshmi Rao</p><p class="text-xs text-stone-500">Cook · Sector 15</p></div>
+            </figcaption>
+          </figure>
+
+          <figure class="reveal flex h-full flex-col rounded-3xl border border-stone-900/5 bg-white p-7 shadow-soft" style="transition-delay:160ms">
+            <div class="flex items-center gap-0.5 text-amber-500" aria-label="5 out of 5 stars">
+              <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg>
+              <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg>
+              <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg>
+              <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg>
+              <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg>
+            </div>
+            <blockquote class="mt-5 flex-1 text-sm leading-relaxed text-stone-600">"Chatting first made all the difference. I could ask about timing, charges and experience before inviting someone home."</blockquote>
+            <figcaption class="mt-6 flex items-center gap-3 border-t border-stone-900/5 pt-5">
+              <span class="grid h-10 w-10 place-items-center rounded-full bg-gradient-to-br from-rose-400 to-pink-600 text-xs font-semibold text-white">AS</span>
+              <div><p class="text-sm font-semibold text-ink">Arjun Sethi</p><p class="text-xs text-stone-500">Model Town</p></div>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= FAQ ================= -->
+    <section id="faq" class="scroll-mt-24 border-y border-stone-900/5 bg-white/50 py-20 sm:py-28">
+      <div class="mx-auto grid max-w-7xl gap-10 px-5 sm:px-8 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
+        <div class="reveal lg:sticky lg:top-28 lg:self-start">
+          <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-brand-700">Good to know</p>
+          <h2 class="mt-3 font-display text-3xl font-medium leading-tight tracking-[-0.01em] text-ink sm:text-4xl">Questions, answered.</h2>
+          <p class="mt-4 max-w-md text-base leading-relaxed text-stone-600">Everything you need to know before you find or offer help in your neighbourhood.</p>
+          <div class="mt-8 rounded-2xl border border-stone-900/5 bg-white p-5 shadow-soft">
+            <div class="flex items-center gap-2 text-sm font-semibold text-ink">
+              <span class="grid h-8 w-8 place-items-center rounded-xl bg-brand-50 text-brand-700"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/></svg></span>
+              Still unsure?
+            </div>
+            <p class="mt-2 text-xs leading-relaxed text-stone-500">Write to us at <span class="font-medium text-stone-700">hello@gharseva.example</span> and we'll help you out.</p>
+          </div>
+        </div>
+
+        <div class="reveal">
+          <div class="border-b border-stone-900/10">
+            <button type="button" class="faq-trigger flex w-full items-center justify-between gap-4 py-5 text-left" aria-expanded="true" aria-controls="faq-1">
+              <span class="text-base font-semibold text-ink">Is GharSeva free to use?</span>
+              <span data-faq-icon class="grid h-7 w-7 shrink-0 rotate-45 place-items-center rounded-full border border-stone-900/10 text-stone-500 transition duration-300"><svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg></span>
+            </button>
+            <div id="faq-1" class="grid grid-rows-[1fr] transition-all duration-300 ease-out">
+              <div class="overflow-hidden"><p class="pb-5 pr-10 text-sm leading-relaxed text-stone-600">Yes. Families can browse, compare and chat for free. Helpers list their services at no cost and keep 100% of what they earn — there are no agency commissions or hidden fees.</p></div>
+            </div>
+          </div>
+          <div class="border-b border-stone-900/10">
+            <button type="button" class="faq-trigger flex w-full items-center justify-between gap-4 py-5 text-left" aria-expanded="false" aria-controls="faq-2">
+              <span class="text-base font-semibold text-ink">How are helpers verified?</span>
+              <span data-faq-icon class="grid h-7 w-7 shrink-0 place-items-center rounded-full border border-stone-900/10 text-stone-500 transition duration-300"><svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg></span>
+            </button>
+            <div id="faq-2" class="grid grid-rows-[0fr] transition-all duration-300 ease-out">
+              <div class="overflow-hidden"><p class="pb-5 pr-10 text-sm leading-relaxed text-stone-600">Profiles with a green check have submitted a government ID and a working phone number. Reviews and ratings come from families who have connected with them through the platform.</p></div>
+            </div>
+          </div>
+          <div class="border-b border-stone-900/10">
+            <button type="button" class="faq-trigger flex w-full items-center justify-between gap-4 py-5 text-left" aria-expanded="false" aria-controls="faq-3">
+              <span class="text-base font-semibold text-ink">How do charges work?</span>
+              <span data-faq-icon class="grid h-7 w-7 shrink-0 place-items-center rounded-full border border-stone-900/10 text-stone-500 transition duration-300"><svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg></span>
+            </button>
+            <div id="faq-3" class="grid grid-rows-[0fr] transition-all duration-300 ease-out">
+              <div class="overflow-hidden"><p class="pb-5 pr-10 text-sm leading-relaxed text-stone-600">Each helper sets their own rate per visit or per hour. Use chat to confirm what is included — supplies, cooking gas, number of rooms — before you book.</p></div>
+            </div>
+          </div>
+          <div class="border-b border-stone-900/10">
+            <button type="button" class="faq-trigger flex w-full items-center justify-between gap-4 py-5 text-left" aria-expanded="false" aria-controls="faq-4">
+              <span class="text-base font-semibold text-ink">Can I meet a helper before booking?</span>
+              <span data-faq-icon class="grid h-7 w-7 shrink-0 place-items-center rounded-full border border-stone-900/10 text-stone-500 transition duration-300"><svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg></span>
+            </button>
+            <div id="faq-4" class="grid grid-rows-[0fr] transition-all duration-300 ease-out">
+              <div class="overflow-hidden"><p class="pb-5 pr-10 text-sm leading-relaxed text-stone-600">Yes. Most helpers are happy to do a short introduction visit. Arrange it directly in chat or over a call — there is no obligation.</p></div>
+            </div>
+          </div>
+          <div class="border-b border-stone-900/10">
+            <button type="button" class="faq-trigger flex w-full items-center justify-between gap-4 py-5 text-left" aria-expanded="false" aria-controls="faq-5">
+              <span class="text-base font-semibold text-ink">How quickly can I find someone?</span>
+              <span data-faq-icon class="grid h-7 w-7 shrink-0 place-items-center rounded-full border border-stone-900/10 text-stone-500 transition duration-300"><svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg></span>
+            </button>
+            <div id="faq-5" class="grid grid-rows-[0fr] transition-all duration-300 ease-out">
+              <div class="overflow-hidden"><p class="pb-5 pr-10 text-sm leading-relaxed text-stone-600">Many families connect within a day. Filter by your locality to see helpers who already work nearby — they often have a slot much sooner than an agency can arrange.</p></div>
+            </div>
+          </div>
+          <div class="border-b border-stone-900/10">
+            <button type="button" class="faq-trigger flex w-full items-center justify-between gap-4 py-5 text-left" aria-expanded="false" aria-controls="faq-6">
+              <span class="text-base font-semibold text-ink">My locality isn't listed — can I still join?</span>
+              <span data-faq-icon class="grid h-7 w-7 shrink-0 place-items-center rounded-full border border-stone-900/10 text-stone-500 transition duration-300"><svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg></span>
+            </button>
+            <div id="faq-6" class="grid grid-rows-[0fr] transition-all duration-300 ease-out">
+              <div class="overflow-hidden"><p class="pb-5 pr-10 text-sm leading-relaxed text-stone-600">Absolutely. Type your locality when you search or list yourself. New neighbourhoods are added as helpers from that area join, and you can invite someone you already know.</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CTA ================= -->
+    <section class="py-20 sm:py-24">
+      <div class="mx-auto max-w-7xl px-5 sm:px-8">
+        <div class="relative overflow-hidden rounded-[2rem] bg-clay-400 px-6 py-12 text-ink shadow-lift sm:px-12 sm:py-14 lg:px-16">
+          <div class="pointer-events-none absolute -right-16 -top-20 h-64 w-64 rounded-full bg-clay-300/60"></div>
+          <div class="pointer-events-none absolute -bottom-24 left-1/4 h-56 w-56 rounded-full bg-cream-50/30"></div>
+          <div class="relative flex flex-col gap-7 lg:flex-row lg:items-center lg:justify-between">
+            <div class="max-w-xl">
+              <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-brand-950/60">Come on in</p>
+              <h2 class="mt-2 font-display text-3xl font-medium leading-tight sm:text-4xl">Good help is closer than you think.</h2>
+              <p class="mt-3 text-sm leading-relaxed text-brand-950/75 sm:text-base">Join the families and workers making neighbourhood help simple again.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-3">
+              <a href="#browse" class="inline-flex h-11 items-center gap-1.5 rounded-full bg-brand-950 px-6 text-sm font-semibold text-cream-50 shadow-soft transition hover:-translate-y-0.5 hover:bg-brand-900">
+                Find help near you
+                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+              </a>
+              <button type="button" data-open-list class="inline-flex h-11 items-center rounded-full border border-brand-950/20 bg-white/60 px-6 text-sm font-semibold text-brand-950 transition hover:bg-white">List yourself free</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="border-t border-stone-900/5 bg-cream-200/60">
+    <div class="mx-auto max-w-7xl px-5 py-14 sm:px-8">
+      <div class="grid gap-10 md:grid-cols-[1.5fr_1fr_1fr_1.2fr]">
+        <div>
+          <a href="#top" class="flex items-center gap-2.5" aria-label="GharSeva home">
+            <span class="grid h-10 w-10 place-items-center rounded-2xl bg-brand-800 text-cream-50 ring-1 ring-inset ring-white/10">
+              <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 11 12 4l8.5 7"/><path d="M6 9.8V20h12V9.8"/><path d="m9.2 14.6 2 2 3.8-4.2"/></svg>
+            </span>
+            <span class="font-display text-xl font-semibold tracking-tight text-ink">GharSeva</span>
+          </a>
+          <p class="mt-4 max-w-xs text-sm leading-relaxed text-stone-500">A neighbourly way to find and offer household help — without agencies, middlemen or endless phone calls.</p>
+          <p class="mt-5 inline-flex items-center gap-1.5 rounded-full bg-white/70 px-3 py-1 text-[11px] font-medium text-stone-500 ring-1 ring-inset ring-stone-900/5">
+            <span class="h-1.5 w-1.5 rounded-full bg-brand-500"></span>
+            Made for neighbourhoods
+          </p>
+        </div>
+        <div>
+          <h3 class="text-xs font-bold uppercase tracking-[0.16em] text-stone-400">Explore</h3>
+          <ul class="mt-4 space-y-2.5 text-sm text-stone-600">
+            <li><a href="#browse" class="transition hover:text-brand-700">Find help</a></li>
+            <li><a href="#services" class="transition hover:text-brand-700">Services</a></li>
+            <li><a href="#how-it-works" class="transition hover:text-brand-700">How it works</a></li>
+            <li><a href="#reviews" class="transition hover:text-brand-700">Reviews</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="text-xs font-bold uppercase tracking-[0.16em] text-stone-400">For workers</h3>
+          <ul class="mt-4 space-y-2.5 text-sm text-stone-600">
+            <li><button type="button" data-open-list class="transition hover:text-brand-700">Create a profile</button></li>
+            <li><a href="#workers" class="transition hover:text-brand-700">Why GharSeva</a></li>
+            <li><a href="#faq" class="transition hover:text-brand-700">FAQs</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="text-xs font-bold uppercase tracking-[0.16em] text-stone-400">Get in touch</h3>
+          <ul class="mt-4 space-y-2.5 text-sm text-stone-600">
+            <li>hello@gharseva.example</li>
+            <li>Mon–Sat, 9am–7pm</li>
+            <li class="text-xs leading-relaxed text-stone-400">A neighbourhood-help demo built with Tailwind CSS.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="mt-12 flex flex-col gap-3 border-t border-stone-900/5 pt-6 text-xs text-stone-400 sm:flex-row sm:items-center sm:justify-between">
+        <p>© <span id="year">2026</span> GharSeva. All rights reserved.</p>
+        <p>Charges, profiles and chat shown here are sample data.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ================= CONTACT MODAL ================= -->
+  <div id="contact-modal-root" class="fixed inset-0 z-[60] hidden" aria-hidden="true">
+    <div class="absolute inset-0 bg-stone-950/45 backdrop-blur-sm" style="animation:fadeIn .2s ease-out" data-close-contact></div>
+    <div class="relative flex min-h-full items-center justify-center p-4 sm:p-6">
+      <div role="dialog" aria-modal="true" aria-labelledby="contact-title" class="w-full max-w-md rounded-[2rem] bg-white p-6 shadow-lift sm:p-7" style="animation:modalIn .28s ease-out">
+        <div class="flex items-center justify-between">
+          <p class="text-[11px] font-semibold uppercase tracking-[0.18em] text-stone-400">Contact details</p>
+          <button type="button" data-close-contact class="grid h-9 w-9 place-items-center rounded-full text-stone-500 transition hover:bg-cream-100 hover:text-ink" aria-label="Close contact details">
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12"/><path d="M18 6 6 18"/></svg>
+          </button>
+        </div>
+        <div class="mt-4 flex items-center gap-4">
+          <div id="contact-avatar" class="grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-gradient-to-br from-brand-400 to-brand-600 font-display text-xl font-semibold text-white shadow-soft">AS</div>
+          <div class="min-w-0">
+            <div class="flex items-center gap-1.5">
+              <h2 id="contact-title" class="truncate font-display text-2xl font-semibold text-ink">Anita Sharma</h2>
+              <span id="contact-verified" class="shrink-0 text-brand-600"></span>
+            </div>
+            <p id="contact-meta" class="truncate text-sm text-stone-500">Cleaning · Green Park</p>
+          </div>
+        </div>
+        <div class="mt-5 space-y-2.5 rounded-2xl bg-cream-50 p-4 ring-1 ring-inset ring-stone-900/5">
+          <div class="flex items-center gap-3">
+            <span class="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-white text-brand-700 ring-1 ring-inset ring-stone-900/5">
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.8 3.4h2.6l1.4 4-2 1.3a14 14 0 0 0 6.5 6.5l1.3-2 4 1.4v2.6a2 2 0 0 1-2.2 2A17.8 17.8 0 0 1 3.8 5.6a2 2 0 0 1 2-2.2Z"/></svg>
+            </span>
+            <div class="min-w-0 flex-1">
+              <p class="text-[10px] font-semibold uppercase tracking-wide text-stone-400">Phone</p>
+              <p id="contact-phone" class="truncate text-sm font-semibold text-ink">+91 98765 43210</p>
+            </div>
+            <button id="contact-copy" type="button" class="shrink-0 rounded-full border border-stone-200 bg-white px-3 py-1.5 text-[11px] font-semibold text-stone-600 transition hover:bg-cream-100" data-phone="">Copy</button>
+          </div>
+          <div class="flex items-start gap-3">
+            <span class="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-white text-brand-700 ring-1 ring-inset ring-stone-900/5">
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.6"/></svg>
+            </span>
+            <div class="min-w-0 flex-1">
+              <p class="text-[10px] font-semibold uppercase tracking-wide text-stone-400">Address</p>
+              <p id="contact-address" class="text-sm leading-relaxed text-stone-600">B-14, Green Park Extension, near the community centre</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-3">
+            <span class="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-white text-brand-700 ring-1 ring-inset ring-stone-900/5">
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5V12l3 2"/></svg>
+            </span>
+            <div class="min-w-0 flex-1">
+              <p class="text-[10px] font-semibold uppercase tracking-wide text-stone-400">Availability</p>
+              <p id="contact-availability" class="text-sm text-stone-600">Mon–Sat · 8am–5pm</p>
+            </div>
+          </div>
+        </div>
+        <div class="mt-3 flex items-center justify-between rounded-2xl border border-stone-900/5 px-4 py-3">
+          <p class="text-xs font-medium text-stone-500">Standard charge</p>
+          <p id="contact-rate" class="font-display text-lg font-semibold text-ink">₹450 / visit</p>
+        </div>
+        <div class="mt-5 grid grid-cols-2 gap-2.5">
+          <a id="contact-call" href="#" class="inline-flex h-11 items-center justify-center gap-2 rounded-full bg-brand-800 text-sm font-semibold text-white transition hover:bg-brand-900">
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.8 3.4h2.6l1.4 4-2 1.3a14 14 0 0 0 6.5 6.5l1.3-2 4 1.4v2.6a2 2 0 0 1-2.2 2A17.8 17.8 0 0 1 3.8 5.6a2 2 0 0 1 2-2.2Z"/></svg>
+            Call now
+          </a>
+          <button id="contact-chat" type="button" class="inline-flex h-11 items-center justify-center gap-2 rounded-full border border-stone-200 text-sm font-semibold text-stone-700 transition hover:bg-cream-50">
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.3 8.8 8.8 0 0 1-3.8-.9L3 20l1.2-5.1a8 8 0 0 1-.7-3.4A8.4 8.4 0 0 1 12 3.2a8.4 8.4 0 0 1 9 8.3Z"/></svg>
+            Chat instead
+          </button>
+        </div>
+        <p class="mt-3 text-center text-[11px] leading-relaxed text-stone-400">The number belongs to the helper. Please call at reasonable hours.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= LIST YOURSELF MODAL ================= -->
+  <div id="list-modal-root" class="fixed inset-0 z-[60] hidden" aria-hidden="true">
+    <div class="absolute inset-0 bg-stone-950/45 backdrop-blur-sm" style="animation:fadeIn .2s ease-out" data-close-list></div>
+    <div class="relative flex min-h-full items-center justify-center p-4 sm:p-6">
+      <div role="dialog" aria-modal="true" aria-labelledby="list-modal-title" class="max-h-[92dvh] w-full max-w-2xl overflow-y-auto rounded-[2rem] bg-white shadow-lift" style="animation:modalIn .28s ease-out">
+        <div class="sticky top-0 z-10 flex items-start justify-between gap-4 border-b border-stone-900/5 bg-white/95 px-5 py-5 backdrop-blur sm:px-7">
+          <div>
+            <p class="text-[11px] font-semibold uppercase tracking-[0.18em] text-brand-700">For helpers</p>
+            <h2 id="list-modal-title" class="mt-1 font-display text-2xl font-semibold text-ink">Create your free profile</h2>
+            <p class="mt-1 text-xs leading-relaxed text-stone-500">Tell families nearby what you do, where you work and what you charge.</p>
+          </div>
+          <button type="button" data-close-list class="grid h-9 w-9 shrink-0 place-items-center rounded-full text-stone-500 transition hover:bg-cream-100 hover:text-ink" aria-label="Close form">
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12"/><path d="M18 6 6 18"/></svg>
+          </button>
+        </div>
+
+        <form id="list-form" class="px-5 py-5 sm:px-7 sm:pb-7" novalidate>
+          <div class="grid gap-4 sm:grid-cols-2">
+            <div>
+              <label for="lf-name" class="field-label">Full name</label>
+              <input id="lf-name" name="name" type="text" autocomplete="name" placeholder="e.g. Anita Sharma" class="field-input" required />
+              <p class="field-error" data-error-for="name" role="alert"></p>
+            </div>
+            <div>
+              <label for="lf-phone" class="field-label">Phone number</label>
+              <input id="lf-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="10-digit mobile number" class="field-input" required />
+              <p class="field-error" data-error-for="phone" role="alert"></p>
+            </div>
+            <div>
+              <label for="lf-service" class="field-label">Service you offer</label>
+              <select id="lf-service" name="service" class="field-input" required>
+                <option value="" disabled selected>Choose a service</option>
+              </select>
+              <p class="field-error" data-error-for="service" role="alert"></p>
+            </div>
+            <div>
+              <label for="lf-experience" class="field-label">Experience (years)</label>
+              <input id="lf-experience" name="experience" type="number" min="0" max="60" step="1" placeholder="e.g. 4" class="field-input" />
+              <p class="field-error" data-error-for="experience" role="alert"></p>
+            </div>
+            <div>
+              <label for="lf-rate" class="field-label">Your charges</label>
+              <div class="flex gap-2">
+                <div class="relative flex-1">
+                  <span class="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-sm text-stone-400">₹</span>
+                  <input id="lf-rate" name="rate" type="number" min="1" step="1" inputmode="numeric" placeholder="450" class="field-input pl-7" required />
+                </div>
+                <select name="unit" aria-label="Charge per visit or per hour" class="field-input w-28">
+                  <option value="visit">Per visit</option>
+                  <option value="hour">Per hour</option>
+                </select>
+              </div>
+              <p class="field-error" data-error-for="rate" role="alert"></p>
+            </div>
+            <div>
+              <label for="lf-availability" class="field-label">Availability</label>
+              <input id="lf-availability" name="availability" type="text" placeholder="e.g. Mon–Sat, 9am–6pm" class="field-input" required />
+              <p class="field-error" data-error-for="availability" role="alert"></p>
+            </div>
+            <div>
+              <label for="lf-area" class="field-label">Locality / area</label>
+              <input id="lf-area" name="area" type="text" list="area-suggestions" placeholder="e.g. Green Park" autocomplete="off" class="field-input" required />
+              <p class="field-error" data-error-for="area" role="alert"></p>
+            </div>
+            <div>
+              <label for="lf-address" class="field-label">Your address</label>
+              <input id="lf-address" name="address" type="text" placeholder="House no., street, landmark" autocomplete="street-address" class="field-input" required />
+              <p class="field-error" data-error-for="address" role="alert"></p>
+            </div>
+            <div class="sm:col-span-2">
+              <label for="lf-about" class="field-label">About your work <span class="font-normal text-stone-400">(optional)</span></label>
+              <textarea id="lf-about" name="about" maxlength="240" rows="3" placeholder="A line or two about how you work, what you bring, or the families you enjoy helping." class="field-input"></textarea>
+            </div>
+            <div class="sm:col-span-2">
+              <label class="flex cursor-pointer items-start gap-2.5">
+                <input type="checkbox" name="consent" class="mt-0.5 h-4 w-4 rounded border-stone-300" required />
+                <span class="text-xs leading-relaxed text-stone-500">I agree to be contacted by families nearby about my services. My phone number is shared only when someone asks to connect.</span>
+              </label>
+              <p class="field-error" data-error-for="consent" role="alert"></p>
+            </div>
+          </div>
+
+          <div class="mt-6 flex flex-col-reverse gap-2.5 border-t border-stone-900/5 pt-5 sm:flex-row sm:items-center sm:justify-between">
+            <p class="text-[11px] text-stone-400">Free to join · Takes under 2 minutes</p>
+            <div class="flex gap-2.5">
+              <button type="button" data-close-list class="inline-flex h-11 flex-1 items-center justify-center rounded-full border border-stone-200 px-5 text-sm font-semibold text-stone-600 transition hover:bg-cream-50 sm:flex-none">Cancel</button>
+              <button type="submit" class="inline-flex h-11 flex-1 items-center justify-center gap-1.5 rounded-full bg-brand-800 px-6 text-sm font-semibold text-white shadow-soft transition hover:bg-brand-900 sm:flex-none">
+                Create my profile
+                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+              </button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= CHAT DRAWER ================= -->
+  <div id="chat-root" class="chat-root fixed inset-0 z-50" aria-hidden="true">
+    <div class="chat-overlay absolute inset-0 bg-stone-950/35 backdrop-blur-[2px]" data-close-chat></div>
+    <aside id="chat-panel" class="chat-panel absolute inset-y-0 right-0 flex h-[100dvh] w-full flex-col bg-white shadow-2xl sm:w-[420px] sm:rounded-l-[1.75rem] sm:border-l sm:border-stone-900/10" role="dialog" aria-modal="true" aria-labelledby="chat-name">
+      <header class="flex items-start gap-3 border-b border-stone-900/5 px-5 py-4">
+        <div id="chat-avatar" class="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-gradient-to-br from-brand-400 to-brand-600 font-display text-base font-semibold text-white">AS</div>
+        <div class="min-w-0 flex-1">
+          <div class="flex items-center gap-1.5">
+            <h2 id="chat-name" class="truncate text-sm font-semibold text-ink">Anita Sharma</h2>
+            <span id="chat-verified" class="shrink-0 text-brand-600"></span>
+          </div>
+          <p id="chat-meta" class="truncate text-xs text-stone-500">Cleaning · Green Park</p>
+          <p class="mt-0.5 text-[11px] font-medium text-brand-700">Usually replies within a day</p>
+        </div>
+        <div class="flex shrink-0 items-center gap-0.5">
+          <a id="chat-call" href="#" class="grid h-9 w-9 place-items-center rounded-full text-stone-500 transition hover:bg-cream-100 hover:text-brand-700" aria-label="Call helper">
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.8 3.4h2.6l1.4 4-2 1.3a14 14 0 0 0 6.5 6.5l1.3-2 4 1.4v2.6a2 2 0 0 1-2.2 2A17.8 17.8 0 0 1 3.8 5.6a2 2 0 0 1 2-2.2Z"/></svg>
+          </a>
+          <button type="button" data-close-chat class="grid h-9 w-9 place-items-center rounded-full text-stone-500 transition hover:bg-cream-100 hover:text-ink" aria-label="Close chat">
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12"/><path d="M18 6 6 18"/></svg>
+          </button>
+        </div>
+      </header>
+      <div id="chat-body" class="flex-1 space-y-3 overflow-y-auto bg-cream-50/60 px-4 py-5"></div>
+      <div class="border-t border-stone-900/5 px-4 pb-3 pt-3">
+        <div id="chat-quick" class="flex flex-wrap gap-2"></div>
+        <form id="chat-form" class="mt-3 flex items-center gap-2">
+          <label for="chat-input" class="sr-only">Message</label>
+          <input id="chat-input" type="text" maxlength="400" autocomplete="off" placeholder="Write a message..." class="h-11 flex-1 rounded-full border border-stone-200 bg-cream-50 px-4 text-sm text-ink placeholder:text-stone-400 focus:border-brand-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-500/20" />
+          <button type="submit" class="grid h-11 w-11 place-items-center rounded-full bg-brand-800 text-white transition hover:bg-brand-900" aria-label="Send message">
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 3-7 18-4-7-7-4 18-7Z"/><path d="m10 14 4-4"/></svg>
+          </button>
+        </form>
+        <p class="mt-2 text-center text-[10px] text-stone-400">Demo preview · replies are simulated</p>
+      </div>
+    </aside>
+  </div>
+
+  <div id="toast-container" class="pointer-events-none fixed bottom-4 right-4 z-[80] flex w-[calc(100%-2rem)] max-w-sm flex-col gap-2"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // ---------- Helpers ----------
+      var $ = function (sel, root) { return (root || document).querySelector(sel); };
+      var $$ = function (sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
+      var escapeHtml = function (value) {
+        return String(value == null ? '' : value).replace(/[&<>"']/g, function (c) {
+          return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+        });
+      };
+      var hash = function (str) {
+        var h = 0;
+        for (var i = 0; i < str.length; i++) h = (h * 31 + str.charCodeAt(i)) >>> 0;
+        return h;
+      };
+      var initials = function (name) {
+        return name.trim().split(/\s+/).slice(0, 2).map(function (part) { return part.charAt(0); }).join('').toUpperCase();
+      };
+      var last10 = function (phone) { return String(phone).replace(/\D/g, '').slice(-10); };
+      var formatPhone = function (phone) {
+        var d = last10(phone);
+        return d.length === 10 ? '+91 ' + d.slice(0, 5) + ' ' + d.slice(5) : String(phone);
+      };
+      var formatRupees = function (n) { return '₹' + Number(n).toLocaleString('en-IN'); };
+      var nowTime = function () { return new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }); };
+
+      var ICON = {
+        star: '<svg class="h-3 w-3 text-amber-500" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg>',
+        verified: '<svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.2l2.3 1.7 2.8-.2 1 2.7 2.4 1.5-.7 2.7.7 2.7-2.4 1.5-1 2.7-2.8-.2L12 21.8l-2.3-1.7-2.8.2-1-2.7-2.4-1.5.7-2.7-.7-2.7 2.4-1.5 1-2.7 2.8.2L12 2.2z"/><path d="m8.6 12.2 2.2 2.2 4.5-4.6" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+        pin: '<svg class="h-3.5 w-3.5 text-stone-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.6"/></svg>',
+        clock: '<svg class="h-3.5 w-3.5 text-stone-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5V12l3 2"/></svg>',
+        chat: '<svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.3 8.8 8.8 0 0 1-3.8-.9L3 20l1.2-5.1a8 8 0 0 1-.7-3.4A8.4 8.4 0 0 1 12 3.2a8.4 8.4 0 0 1 9 8.3Z"/></svg>',
+        phone: '<svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.8 3.4h2.6l1.4 4-2 1.3a14 14 0 0 0 6.5 6.5l1.3-2 4 1.4v2.6a2 2 0 0 1-2.2 2A17.8 17.8 0 0 1 3.8 5.6a2 2 0 0 1 2-2.2Z"/></svg>',
+        search: '<svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>'
+      };
+
+      var SERVICES = ['Cleaning', 'Cooking', 'Childcare', 'Elder Care', 'Laundry', 'Pet Care'];
+      var SERVICE_DOT = {
+        'Cleaning': 'bg-sky-500',
+        'Cooking': 'bg-amber-500',
+        'Childcare': 'bg-rose-500',
+        'Elder Care': 'bg-violet-500',
+        'Laundry': 'bg-cyan-500',
+        'Pet Care': 'bg-lime-500'
+      };
+      var AVATAR_GRADIENTS = [
+        'from-brand-400 to-brand-600',
+        'from-sky-400 to-blue-600',
+        'from-amber-400 to-orange-600',
+        'from-rose-400 to-pink-600',
+        'from-violet-400 to-purple-600',
+        'from-teal-400 to-emerald-600',
+        'from-fuchsia-400 to-rose-600',
+        'from-cyan-400 to-teal-600'
+      ];
+
+      var SEED_HELPERS = [
+        { id: 'h-anita', name: 'Anita Sharma', service: 'Cleaning', area: 'Green Park', address: 'B-14, Green Park Extension, near the community centre', rate: 450, unit: 'visit', experience: 6, rating: 4.9, reviews: 128, verified: true, availability: 'Mon–Sat · 8am–5pm', about: 'Reliable daily cleaning with a focus on kitchens and bathrooms. I bring my own supplies and am comfortable with pets.', phone: '9876543210', avatar: 'from-brand-400 to-brand-600' },
+        { id: 'h-lakshmi', name: 'Lakshmi Rao', service: 'Cooking', area: 'Sector 15', address: 'House 42, Sector 15-B, opposite the park', rate: 350, unit: 'visit', experience: 9, rating: 4.8, reviews: 203, verified: true, availability: 'Mon–Sat · 7am–3pm', about: 'North Indian home cooking, tiffin prep and small party menus. Happy to cook to your family’s taste.', phone: '9823456710', avatar: 'from-amber-400 to-orange-600' },
+        { id: 'h-meena', name: 'Meena Kumari', service: 'Childcare', area: 'Model Town', address: 'C-7, Model Town Phase 2, behind the school', rate: 60, unit: 'hour', experience: 5, rating: 4.9, reviews: 94, verified: true, availability: 'Mon–Fri · 9am–6pm', about: 'Patient care for infants and school-age children. I can help with meals, homework and school pickups.', phone: '9911223344', avatar: 'from-rose-400 to-pink-600' },
+        { id: 'h-sunita', name: 'Sunita Devi', service: 'Elder Care', area: 'Civil Lines', address: '12, Civil Lines, near St. Mary’s Church', rate: 70, unit: 'hour', experience: 8, rating: 4.7, reviews: 67, verified: true, availability: 'Daily · 8am–8pm', about: 'Companionship, meal reminders and gentle daily assistance for elders. Experienced with limited mobility.', phone: '9877001122', avatar: 'from-violet-400 to-purple-600' },
+        { id: 'h-fatima', name: 'Fatima Begum', service: 'Cleaning', area: 'MG Road', address: 'Flat 3B, Rosewood Apartments, MG Road', rate: 500, unit: 'visit', experience: 4, rating: 4.8, reviews: 81, verified: true, availability: 'Mon–Sat · 9am–6pm', about: 'Deep cleaning for homes and small offices. I also do post-move and festival cleaning.', phone: '9765432109', avatar: 'from-sky-400 to-blue-600' },
+        { id: 'h-radha', name: 'Radha Yadav', service: 'Laundry', area: 'Lakeview Colony', address: '18, Lakeview Colony, near the bus stop', rate: 40, unit: 'hour', experience: 3, rating: 4.6, reviews: 52, verified: false, availability: 'Mon–Sat · 10am–7pm', about: 'Washing, drying, ironing and folding. Pickup and drop possible within 2 km.', phone: '9700112233', avatar: 'from-cyan-400 to-teal-600' },
+        { id: 'h-geeta', name: 'Geeta Patel', service: 'Pet Care', area: 'Green Park', address: 'A-9, Green Park, first lane', rate: 300, unit: 'visit', experience: 2, rating: 4.8, reviews: 39, verified: true, availability: 'Flexible · mornings & evenings', about: 'Feeding, walks and company for cats and dogs. Comfortable with large breeds.', phone: '9654321098', avatar: 'from-lime-400 to-emerald-600' },
+        { id: 'h-ramesh', name: 'Ramesh Kumar', service: 'Cleaning', area: 'Sector 21', address: 'H-56, Sector 21, near the water tank', rate: 550, unit: 'visit', experience: 7, rating: 4.7, reviews: 73, verified: true, availability: 'Mon–Sun · 7am–6pm', about: 'Deep cleaning, balcony and terrace washing, and minor household repairs.', phone: '9812345670', avatar: 'from-teal-400 to-emerald-600' },
+        { id: 'h-shanti', name: 'Shanti Bai', service: 'Cooking', area: 'Old Town', address: '9, Old Town Lane, behind the temple', rate: 400, unit: 'visit', experience: 11, rating: 5.0, reviews: 156, verified: true, availability: 'Tue–Sun · 6am–2pm', about: 'Traditional home-style meals, festive cooking and tiffin service. Known for my dal and rotis.', phone: '9900112233', avatar: 'from-fuchsia-400 to-rose-600' }
+      ];
+
+      var STORAGE_KEY = 'gharseva.helpers.v1';
+      var helpers = loadHelpers();
+      var state = { q: '', service: 'All services', area: 'All areas', sort: 'recommended' };
+
+      function loadHelpers() {
+        try {
+          var raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            var parsed = JSON.parse(raw);
+            if (Array.isArray(parsed) && parsed.length) return parsed;
+          }
+        } catch (err) { /* storage unavailable */ }
+        return SEED_HELPERS.map(function (h) { return Object.assign({}, h); });
+      }
+      function persist() {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(helpers)); } catch (err) { /* ignore */ }
+      }
+
+      // ---------- DOM ----------
+      var header = $('#site-header');
+      var menuToggle = $('#menu-toggle');
+      var mobileMenu = $('#mobile-menu');
+      var iconMenu = $('#icon-menu');
+      var iconX = $('#icon-x');
+      var heroForm = $('#hero-search');
+      var heroService = $('#hero-service');
+      var heroArea = $('#hero-area');
+      var filterSearch = $('#filter-search');
+      var filterService = $('#filter-service');
+      var filterArea = $('#filter-area');
+      var filterSort = $('#filter-sort');
+      var clearFiltersBtn = $('#clear-filters');
+      var resultsCount = $('#results-count');
+      var helpersGrid = $('#helpers-grid');
+      var areaDatalist = $('#area-suggestions');
+      var yearEl = $('#year');
+
+      var listRoot = $('#list-modal-root');
+      var listForm = $('#list-form');
+      var contactRoot = $('#contact-modal-root');
+      var chatRoot = $('#chat-root');
+      var chatPanel = $('#chat-panel');
+      var chatBody = $('#chat-body');
+      var chatForm = $('#chat-form');
+      var chatInput = $('#chat-input');
+      var chatQuick = $('#chat-quick');
+      var chatName = $('#chat-name');
+      var chatMeta = $('#chat-meta');
+      var chatAvatar = $('#chat-avatar');
+      var chatVerified = $('#chat-verified');
+      var chatCall = $('#chat-call');
+      var toastContainer = $('#toast-container');
+
+      var contactAvatar = $('#contact-avatar');
+      var contactName = $('#contact-title');
+      var contactMeta = $('#contact-meta');
+      var contactVerified = $('#contact-verified');
+      var contactPhone = $('#contact-phone');
+      var contactCopy = $('#contact-copy');
+      var contactAddress = $('#contact-address');
+      var contactAvailability = $('#contact-availability');
+      var contactRate = $('#contact-rate');
+      var contactCall = $('#contact-call');
+      var contactChat = $('#contact-chat');
+
+      var lastFocus = null;
+      var chatTrigger = null;
+      var activeChatId = null;
+      var chatTyping = false;
+      var chatTimer = null;
+      var threads = new Map();
+
+      // ---------- Rendering ----------
+      function getHelper(id) {
+        return helpers.filter(function (h) { return h.id === id; })[0];
+      }
+      function getAreas() {
+        var seen = new Set();
+        helpers.forEach(function (h) { if (h.area) seen.add(h.area); });
+        return Array.from(seen).sort(function (a, b) { return a.localeCompare(b); });
+      }
+      function isFiltered() {
+        return Boolean(state.q) || state.service !== 'All services' || state.area !== 'All areas';
+      }
+      function getFilteredHelpers() {
+        var q = state.q.trim().toLowerCase();
+        var list = helpers.filter(function (h) {
+          var haystack = [h.name, h.service, h.area, h.about, h.address].join(' ').toLowerCase();
+          var matchesQ = !q || haystack.indexOf(q) !== -1;
+          var matchesService = state.service === 'All services' || h.service === state.service;
+          var matchesArea = state.area === 'All areas' || h.area === state.area;
+          return matchesQ && matchesService && matchesArea;
+        });
+        var sorted = list.slice();
+        if (state.sort === 'rating') {
+          sorted.sort(function (a, b) { return (Number(b.rating) || 0) - (Number(a.rating) || 0); });
+        } else if (state.sort === 'rate-asc') {
+          sorted.sort(function (a, b) { return a.rate - b.rate; });
+        } else if (state.sort === 'rate-desc') {
+          sorted.sort(function (a, b) { return b.rate - a.rate; });
+        } else {
+          sorted.sort(function (a, b) { return (b.isNew ? 1 : 0) - (a.isNew ? 1 : 0); });
+        }
+        return sorted;
+      }
+
+      function helperCard(h) {
+        var grad = h.avatar || AVATAR_GRADIENTS[hash(h.name) % AVATAR_GRADIENTS.length];
+        var dot = SERVICE_DOT[h.service] || 'bg-brand-500';
+        var ratingMarkup = h.rating == null
+          ? '<span class="rounded-full bg-amber-50 px-2.5 py-1 text-[10px] font-semibold text-amber-800 ring-1 ring-inset ring-amber-600/10">New profile</span>'
+          : '<span class="inline-flex items-center gap-1 rounded-full bg-cream-50 px-2.5 py-1 text-[11px] font-semibold text-ink ring-1 ring-inset ring-stone-900/5">' + ICON.star + Number(h.rating).toFixed(1) + '<span class="font-medium text-stone-400">(' + escapeHtml(h.reviews) + ')</span></span>';
+        var verified = h.verified ? '<span class="shrink-0 text-brand-600" title="Verified profile">' + ICON.verified + '</span>' : '';
+        var exp = h.experience ? h.experience + ' yr' + (h.experience === 1 ? '' : 's') + ' experience' : 'New helper';
+        var idAttr = escapeHtml(h.id);
+        return '<article class="group flex h-full flex-col rounded-3xl border border-stone-900/5 bg-white p-5 shadow-soft transition duration-300 hover:-translate-y-1 hover:border-brand-600/20 hover:shadow-lift" data-helper-id="' + idAttr + '">' +
+          '<div class="flex items-start justify-between gap-3">' +
+            '<div class="flex min-w-0 items-start gap-3.5">' +
+              '<div class="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-gradient-to-br ' + grad + ' font-display text-lg font-semibold text-white shadow-soft">' + escapeHtml(initials(h.name)) + '</div>' +
+              '<div class="min-w-0">' +
+                '<div class="flex items-center gap-1.5"><h3 class="truncate text-[15px] font-semibold text-ink">' + escapeHtml(h.name) + '</h3>' + verified + '</div>' +
+                '<p class="mt-0.5 flex items-center gap-1.5 truncate text-xs text-stone-500"><span class="h-1.5 w-1.5 shrink-0 rounded-full ' + dot + '"></span>' + escapeHtml(h.service) + ' · ' + escapeHtml(exp) + '</p>' +
+              '</div>' +
+            '</div>' +
+            '<div class="shrink-0 pt-0.5">' + ratingMarkup + '</div>' +
+          '</div>' +
+          '<p class="mt-4 line-clamp-2 text-sm leading-relaxed text-stone-600">' + escapeHtml(h.about) + '</p>' +
+          '<div class="mt-4 flex flex-wrap gap-x-4 gap-y-2 text-xs text-stone-500">' +
+            '<span class="inline-flex items-center gap-1.5">' + ICON.pin + escapeHtml(h.area) + '</span>' +
+            '<span class="inline-flex items-center gap-1.5">' + ICON.clock + escapeHtml(h.availability) + '</span>' +
+          '</div>' +
+          '<div class="mt-auto pt-5"><div class="flex items-center justify-between gap-3 border-t border-stone-900/5 pt-4">' +
+            '<div><p class="text-[10px] font-semibold uppercase tracking-[0.14em] text-stone-400">Starting at</p>' +
+            '<p class="mt-0.5 font-display text-lg font-semibold text-ink">' + formatRupees(h.rate) + '<span class="ml-1 font-sans text-xs font-medium text-stone-500">/ ' + (h.unit === 'hour' ? 'hr' : 'visit') + '</span></p></div>' +
+            '<div class="flex items-center gap-2">' +
+              '<button type="button" data-chat="' + idAttr + '" aria-label="Chat with ' + escapeHtml(h.name) + '" class="inline-flex h-10 items-center gap-1.5 rounded-full bg-brand-800 px-4 text-xs font-semibold text-white transition hover:bg-brand-900">' + ICON.chat + 'Chat</button>' +
+              '<button type="button" data-contact="' + idAttr + '" aria-label="Contact ' + escapeHtml(h.name) + '" class="grid h-10 w-10 place-items-center rounded-full border border-stone-200 text-stone-600 transition hover:border-brand-600/30 hover:bg-cream-50 hover:text-brand-700">' + ICON.phone + '</button>' +
+            '</div>' +
+          '</div></div>' +
+        '</article>';
+      }
+
+      function renderHelpers() {
+        var list = getFilteredHelpers();
+        if (!list.length) {
+          helpersGrid.innerHTML = '<div class="col-span-full rounded-3xl border border-dashed border-stone-300 bg-white/60 px-6 py-16 text-center">' +
+            '<div class="mx-auto grid h-14 w-14 place-items-center rounded-2xl bg-brand-50 text-brand-700">' + ICON.search + '</div>' +
+            '<h3 class="mt-5 font-display text-2xl font-semibold text-ink">No helpers match that search</h3>' +
+            '<p class="mx-auto mt-2 max-w-md text-sm leading-relaxed text-stone-500">Try a different service, widen your locality, or invite a helper you know to join GharSeva.</p>' +
+            '<div class="mt-6 flex flex-wrap justify-center gap-2">' +
+              '<button type="button" id="empty-clear" class="inline-flex h-10 items-center rounded-full border border-stone-200 bg-white px-5 text-xs font-semibold text-stone-600 transition hover:bg-cream-50">Clear filters</button>' +
+              '<button type="button" data-open-list class="inline-flex h-10 items-center rounded-full bg-brand-800 px-5 text-xs font-semibold text-white transition hover:bg-brand-900">List yourself</button>' +
+            '</div>' +
+          '</div>';
+          resultsCount.textContent = 'No helpers match your filters';
+        } else {
+          helpersGrid.innerHTML = list.map(helperCard).join('');
+          resultsCount.textContent = list.length + ' helper' + (list.length === 1 ? '' : 's') + (state.area !== 'All areas' ? ' in ' + state.area : ' near you');
+        }
+        clearFiltersBtn.classList.toggle('hidden', !isFiltered());
+      }
+
+      function refreshAreaOptions() {
+        var areas = getAreas();
+        filterArea.innerHTML = '<option value="All areas">All areas</option>' + areas.map(function (a) {
+          return '<option value="' + escapeHtml(a) + '">' + escapeHtml(a) + '</option>';
+        }).join('');
+        if (areas.indexOf(state.area) === -1) state.area = 'All areas';
+        filterArea.value = state.area;
+        areaDatalist.innerHTML = areas.map(function (a) {
+          return '<option value="' + escapeHtml(a) + '"></option>';
+        }).join('');
+      }
+
+      function syncFilterUI() {
+        filterSearch.value = state.q;
+        filterService.value = state.service;
+        filterSort.value = state.sort;
+        filterArea.value = state.area;
+      }
+
+      function resetFilters() {
+        state.q = '';
+        state.service = 'All services';
+        state.area = 'All areas';
+        state.sort = 'recommended';
+        refreshAreaOptions();
+        syncFilterUI();
+        renderHelpers();
+      }
+
+      function fillServiceSelect(select, includeAll) {
+        var placeholder = includeAll
+          ? '<option value="All services">All services</option>'
+          : '<option value="" disabled selected>Choose a service</option>';
+        select.innerHTML = placeholder + SERVICES.map(function (s) {
+          return '<option value="' + s + '">' + s + '</option>';
+        }).join('');
+      }
+
+      // ---------- List your profile ----------
+      var fieldNames = ['name', 'phone', 'service', 'area', 'address', 'rate', 'experience', 'availability', 'consent'];
+
+      function fieldErrorEl(name) {
+        return $('[data-error-for="' + name + '"]', listForm);
+      }
+      function setFieldError(name, message) {
+        var input = listForm.elements[name];
+        var err = fieldErrorEl(name);
+        if (input && input.type !== 'checkbox') input.classList.add('is-invalid');
+        if (err) {
+          err.textContent = message || '';
+          err.classList.toggle('is-shown', Boolean(message));
+        }
+      }
+      function clearFieldError(name) {
+        var input = listForm.elements[name];
+        var err = fieldErrorEl(name);
+        if (input && input.type !== 'checkbox') input.classList.remove('is-invalid');
+        if (err) {
+          err.textContent = '';
+          err.classList.remove('is-shown');
+        }
+      }
+      function clearFormErrors() {
+        fieldNames.forEach(clearFieldError);
+      }
+      function readField(name) {
+        var field = listForm.elements[name];
+        return field ? String(field.value || '').trim() : '';
+      }
+      function validateForm() {
+        var errors = {};
+        var name = readField('name');
+        var phone = readField('phone').replace(/\D/g, '');
+        var rate = Number(readField('rate'));
+        var expRaw = readField('experience');
+        var consent = listForm.elements.consent.checked;
+
+        if (name.length < 2) errors.name = 'Please enter your full name.';
+        if (!(phone.length === 10 || (phone.length === 12 && phone.indexOf('91') === 0))) errors.phone = 'Enter a 10-digit mobile number.';
+        if (SERVICES.indexOf(readField('service')) === -1) errors.service = 'Choose the service you offer.';
+        if (readField('area').length < 2) errors.area = 'Add your locality, e.g. Green Park.';
+        if (readField('address').length < 8) errors.address = 'Add a short address with a landmark.';
+        if (!isFinite(rate) || rate <= 0) errors.rate = 'Enter a charge greater than 0, e.g. 450.';
+        if (expRaw !== '' && (!isFinite(Number(expRaw)) || Number(expRaw) < 0)) errors.experience = 'Enter your experience in years.';
+        if (readField('availability').length < 3) errors.availability = 'Add your working hours, e.g. Mon–Sat, 9am–6pm.';
+        if (!consent) errors.consent = 'Please agree to be contacted by families nearby.';
+        return errors;
+      }
+
+      function addHelper() {
+        var phoneDigits = readField('phone').replace(/\D/g, '').slice(-10);
+        var experience = readField('experience') === '' ? 0 : Number(readField('experience'));
+        var about = readField('about').slice(0, 240) || 'Available for work in and around the neighbourhood.';
+        var newHelper = {
+          id: 'h-' + Date.now().toString(36),
+          name: readField('name'),
+          service: readField('service'),
+          area: readField('area'),
+          address: readField('address'),
+          rate: Number(readField('rate')),
+          unit: readField('unit') === 'hour' ? 'hour' : 'visit',
+          experience: experience,
+          rating: null,
+          reviews: 0,
+          verified: false,
+          availability: readField('availability'),
+          about: about,
+          phone: phoneDigits,
+          avatar: AVATAR_GRADIENTS[hash(readField('name')) % AVATAR_GRADIENTS.length],
+          isNew: true
+        };
+        helpers.unshift(newHelper);
+        persist();
+        resetFilters();
+        listForm.reset();
+        closeListModal();
+        toast('Welcome, ' + newHelper.name.split(' ')[0] + '! Your profile is live.');
+        setTimeout(function () {
+          document.getElementById('browse').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }, 220);
+        setTimeout(function () {
+          var card = document.querySelector('[data-helper-id="' + newHelper.id + '"]');
+          if (card) {
+            card.classList.add('ring-2', 'ring-brand-500', 'ring-offset-2', 'ring-offset-cream-100');
+            setTimeout(function () {
+              card.classList.remove('ring-2', 'ring-brand-500', 'ring-offset-2', 'ring-offset-cream-100');
+            }, 3800);
+          }
+        }, 650);
+      }
+
+      function openListModal() {
+        closeMobileMenu();
+        lastFocus = document.activeElement;
+        clearFormErrors();
+        listRoot.classList.remove('hidden');
+        listRoot.setAttribute('aria-hidden', 'false');
+        syncScrollLock();
+        setTimeout(function () {
+          var nameInput = document.getElementById('lf-name');
+          if (nameInput) nameInput.focus();
+        }, 40);
+      }
+      function closeListModal() {
+        listRoot.classList.add('hidden');
+        listRoot.setAttribute('aria-hidden', 'true');
+        listForm.reset();
+        clearFormErrors();
+        syncScrollLock();
+        restoreFocus();
+      }
+
+      // ---------- Contact ----------
+      function openContact(id) {
+        var h = getHelper(id);
+        if (!h) return;
+        lastFocus = document.activeElement;
+        var grad = h.avatar || AVATAR_GRADIENTS[hash(h.name) % AVATAR_GRADIENTS.length];
+        contactAvatar.textContent = initials(h.name);
+        contactAvatar.className = 'grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-gradient-to-br ' + grad + ' font-display text-xl font-semibold text-white shadow-soft';
+        contactName.textContent = h.name;
+        contactMeta.textContent = h.service + ' · ' + h.area;
+        contactVerified.innerHTML = h.verified ? ICON.verified : '';
+        contactPhone.textContent = formatPhone(h.phone);
+        contactCopy.dataset.phone = last10(h.phone);
+        contactAddress.textContent = h.address;
+        contactAvailability.textContent = h.availability;
+        contactRate.textContent = formatRupees(h.rate) + ' / ' + (h.unit === 'hour' ? 'hour' : 'visit');
+        contactCall.href = 'tel:+91' + last10(h.phone);
+        contactChat.dataset.helperId = h.id;
+        contactRoot.classList.remove('hidden');
+        contactRoot.setAttribute('aria-hidden', 'false');
+        syncScrollLock();
+        setTimeout(function () {
+          var closeBtn = contactRoot.querySelector('button[aria-label="Close contact details"]');
+          if (closeBtn) closeBtn.focus();
+        }, 40);
+      }
+      function closeContact() {
+        contactRoot.classList.add('hidden');
+        contactRoot.setAttribute('aria-hidden', 'true');
+        syncScrollLock();
+        restoreFocus();
+      }
+
+      function restoreFocus() {
+        var target = lastFocus;
+        lastFocus = null;
+        if (!target || !document.contains(target)) return;
+        try { target.focus({ preventScroll: true }); } catch (err) { /* ignore */ }
+      }
+
+      // ---------- Chat ----------
+      var QUICK_REPLIES = [
+        { label: 'What are your charges?', reply: function (h) { return 'My rate is ' + formatRupees(h.rate) + ' per ' + (h.unit === 'hour' ? 'hour' : 'visit') + '. We can confirm exactly what is included before I start.'; } },
+        { label: 'Are you free tomorrow?', reply: function (h) { return 'I am usually available ' + h.availability.toLowerCase() + '. Tell me a time that suits you and I will confirm here.'; } },
+        { label: 'Which area do you cover?', reply: function (h) { return 'I work around ' + h.area + ' and nearby lanes. My full address is ' + h.address + '.'; } },
+        { label: 'Can we schedule a visit?', reply: function (h) { return 'Of course. Share a day and time and I will confirm. A short introduction visit usually works best.'; } }
+      ];
+
+      function greeting(h) {
+        return 'Hi, I am ' + h.name.split(' ')[0] + '. I offer ' + h.service.toLowerCase() + ' in ' + h.area + '. Ask me about my rates, timing or anything else.';
+      }
+      function autoReply(h, text) {
+        var t = text.toLowerCase();
+        if (/price|charge|rate|cost|fee|kitna|paisa/.test(t)) {
+          return 'My rate is ' + formatRupees(h.rate) + ' per ' + (h.unit === 'hour' ? 'hour' : 'visit') + '. That is my standard rate — we can settle the exact scope before I start.';
+        }
+        if (/time|available|tomorrow|today|slot|schedule|when|morning|evening/.test(t)) {
+          return 'I am usually available ' + h.availability.toLowerCase() + '. Tell me a preferred day and time and I will confirm.';
+        }
+        if (/area|address|near|location|where|cover/.test(t)) {
+          return 'I cover ' + h.area + ' and nearby lanes. Full address: ' + h.address + '.';
+        }
+        if (/experience|how long|years/.test(t)) {
+          return 'I have been working in ' + h.service.toLowerCase() + ' for ' + (h.experience || 'a few') + ' years.';
+        }
+        if (/call|phone|number|contact/.test(t)) {
+          return 'You can reach me at ' + formatPhone(h.phone) + '. A call in the evening works best.';
+        }
+        if (/hi|hello|hey|namaste/.test(t)) {
+          return 'Hello! Happy to help. Ask me about my rates, availability or the areas I cover.';
+        }
+        return 'Thanks for reaching out. I would be glad to help — ask me about my charges, timing or the area I cover.';
+      }
+
+      function renderChatHeader(h) {
+        var grad = h.avatar || AVATAR_GRADIENTS[hash(h.name) % AVATAR_GRADIENTS.length];
+        chatAvatar.className = 'grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-gradient-to-br ' + grad + ' font-display text-base font-semibold text-white';
+        chatAvatar.textContent = initials(h.name);
+        chatName.textContent = h.name;
+        chatMeta.textContent = h.service + ' · ' + h.area;
+        chatVerified.innerHTML = h.verified ? ICON.verified : '';
+        chatCall.href = 'tel:+91' + last10(h.phone);
+        chatCall.setAttribute('aria-label', 'Call ' + h.name);
+      }
+
+      function renderQuickReplies() {
+        chatQuick.innerHTML = QUICK_REPLIES.map(function (q, i) {
+          return '<button type="button" data-quick="' + i + '" class="rounded-full border border-stone-200 bg-white px-3 py-1.5 text-[11px] font-medium text-stone-600 transition hover:border-brand-300 hover:bg-brand-50 hover:text-brand-800">' + escapeHtml(q.label) + '</button>';
+        }).join('');
+      }
+
+      function renderChatMessages() {
+        if (!activeChatId) return;
+        var thread = threads.get(activeChatId) || [];
+        chatBody.innerHTML = '';
+        var day = document.createElement('div');
+        day.className = 'mx-auto w-fit rounded-full bg-white px-3 py-1 text-[10px] font-medium uppercase tracking-wide text-stone-400 ring-1 ring-inset ring-stone-900/5';
+        day.textContent = 'Today';
+        chatBody.appendChild(day);
+
+        thread.forEach(function (m) {
+          var row = document.createElement('div');
+          row.className = m.from === 'me' ? 'flex justify-end' : 'flex justify-start';
+          var bubble = document.createElement('div');
+          bubble.className = m.from === 'me'
+            ? 'max-w-[85%] rounded-2xl rounded-br-md bg-brand-800 px-3.5 py-2.5 text-sm leading-relaxed text-white shadow-sm'
+            : 'max-w-[85%] rounded-2xl rounded-bl-md bg-white px-3.5 py-2.5 text-sm leading-relaxed text-ink ring-1 ring-inset ring-stone-900/5';
+          var text = document.createElement('p');
+          text.textContent = m.text;
+          var time = document.createElement('p');
+          time.className = m.from === 'me' ? 'mt-1 text-[10px] text-white/50' : 'mt-1 text-[10px] text-stone-400';
+          time.textContent = m.time;
+          bubble.appendChild(text);
+          bubble.appendChild(time);
+          row.appendChild(bubble);
+          chatBody.appendChild(row);
+        });
+
+        if (chatTyping) {
+          var typingRow = document.createElement('div');
+          typingRow.className = 'flex justify-start';
+          var typingBubble = document.createElement('div');
+          typingBubble.className = 'flex items-center gap-1 rounded-2xl rounded-bl-md bg-white px-4 py-3 ring-1 ring-inset ring-stone-900/5';
+          typingBubble.innerHTML = '<span class="typing-dot h-1.5 w-1.5 rounded-full bg-stone-400"></span><span class="typing-dot h-1.5 w-1.5 rounded-full bg-stone-400" style="animation-delay:.15s"></span><span class="typing-dot h-1.5 w-1.5 rounded-full bg-stone-400" style="animation-delay:.3s"></span>';
+          typingRow.appendChild(typingBubble);
+          chatBody.appendChild(typingRow);
+        }
+        chatBody.scrollTop = chatBody.scrollHeight;
+      }
+
+      function openChat(id) {
+        var h = getHelper(id);
+        if (!h) return;
+        closeMobileMenu();
+        if (!contactRoot.classList.contains('hidden')) closeContact();
+        chatTrigger = document.activeElement;
+        activeChatId = id;
+        chatTyping = false;
+        clearTimeout(chatTimer);
+        if (!threads.has(id)) {
+          threads.set(id, [{ from: 'helper', text: greeting(h), time: nowTime() }]);
+        }
+        renderChatHeader(h);
+        renderChatMessages();
+        renderQuickReplies();
+        chatRoot.classList.add('is-open');
+        chatRoot.setAttribute('aria-hidden', 'false');
+        syncScrollLock();
+        setTimeout(function () {
+          try { chatInput.focus({ preventScroll: true }); } catch (err) { chatInput.focus(); }
+        }, 260);
+      }
+
+      function closeChat() {
+        chatRoot.classList.remove('is-open');
+        chatRoot.setAttribute('aria-hidden', 'true');
+        chatTyping = false;
+        syncScrollLock();
+        var target = chatTrigger;
+        chatTrigger = null;
+        activeChatId = null;
+        if (target && document.contains(target)) {
+          try { target.focus({ preventScroll: true }); } catch (err) { /* ignore */ }
+        }
+      }
+
+      function sendChat(value, forcedReply) {
+        if (!activeChatId) return;
+        var helper = getHelper(activeChatId);
+        var chatId = activeChatId;
+        var thread = threads.get(chatId);
+        var text = String(value || '').trim();
+        if (!helper || !thread || !text) return;
+
+        thread.push({ from: 'me', text: text, time: nowTime() });
+        chatTyping = true;
+        renderChatMessages();
+        clearTimeout(chatTimer);
+
+        chatTimer = setTimeout(function () {
+          chatTyping = false;
+          var reply = forcedReply || autoReply(helper, text);
+          thread.push({ from: 'helper', text: reply, time: nowTime() });
+          if (activeChatId === chatId && chatRoot.classList.contains('is-open')) renderChatMessages();
+        }, 850 + Math.random() * 450);
+      }
+
+      // ---------- Toasts / utility ----------
+      function toast(message, type) {
+        var item = document.createElement('div');
+        item.className = 'pointer-events-auto flex items-start gap-3 rounded-2xl border border-stone-900/5 bg-white p-4 shadow-lift';
+        item.style.animation = 'toastIn .3s ease-out';
+        var tone = type === 'error' ? 'bg-red-50 text-red-600' : 'bg-brand-50 text-brand-700';
+        var icon = type === 'error'
+          ? '<path d="M12 8v5"/><path d="M12 17h.01"/><circle cx="12" cy="12" r="9"/>'
+          : '<circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.5 2.5L16 9.5"/>';
+        item.innerHTML = '<span class="grid h-8 w-8 shrink-0 place-items-center rounded-xl ' + tone + '"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + icon + '</svg></span><p class="pt-1 text-xs font-medium leading-relaxed text-stone-700"></p>';
+        item.querySelector('p').textContent = message;
+        toastContainer.appendChild(item);
+        setTimeout(function () {
+          item.style.transition = 'opacity .25s ease, transform .25s ease';
+          item.style.opacity = '0';
+          item.style.transform = 'translateY(6px)';
+          setTimeout(function () { item.remove(); }, 260);
+        }, 3800);
+      }
+
+      function syncScrollLock() {
+        var locked = !listRoot.classList.contains('hidden') || !contactRoot.classList.contains('hidden') || chatRoot.classList.contains('is-open');
+        document.documentElement.classList.toggle('overflow-hidden', locked);
+        document.body.classList.toggle('overflow-hidden', locked);
+      }
+
+      // ---------- Mobile menu ----------
+      function openMobileMenu() {
+        mobileMenu.classList.remove('hidden');
+        menuToggle.setAttribute('aria-expanded', 'true');
+        menuToggle.setAttribute('aria-label', 'Close menu');
+        iconMenu.classList.add('hidden');
+        iconX.classList.remove('hidden');
+      }
+      function closeMobileMenu() {
+        if (mobileMenu.classList.contains('hidden')) return;
+        mobileMenu.classList.add('hidden');
+        menuToggle.setAttribute('aria-expanded', 'false');
+        menuToggle.setAttribute('aria-label', 'Open menu');
+        iconMenu.classList.remove('hidden');
+        iconX.classList.add('hidden');
+      }
+
+      // ---------- Events ----------
+      menuToggle.addEventListener('click', function () {
+        if (mobileMenu.classList.contains('hidden')) openMobileMenu();
+        else closeMobileMenu();
+      });
+      $$('#mobile-menu a').forEach(function (link) {
+        link.addEventListener('click', closeMobileMenu);
+      });
+
+      heroForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var q = heroArea.value.trim();
+        var exact = getAreas().filter(function (a) { return a.toLowerCase() === q.toLowerCase(); })[0];
+        state.q = exact ? '' : q;
+        state.area = exact || 'All areas';
+        state.service = heroService.value || 'All services';
+        state.sort = 'recommended';
+        syncFilterUI();
+        renderHelpers();
+        document.getElementById('browse').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+
+      filterSearch.addEventListener('input', function () {
+        state.q = filterSearch.value;
+        renderHelpers();
+      });
+      filterService.addEventListener('change', function () {
+        state.service = filterService.value;
+        renderHelpers();
+      });
+      filterArea.addEventListener('change', function () {
+        state.area = filterArea.value;
+        renderHelpers();
+      });
+      filterSort.addEventListener('change', function () {
+        state.sort = filterSort.value;
+        renderHelpers();
+      });
+      clearFiltersBtn.addEventListener('click', resetFilters);
+
+      document.addEventListener('click', function (e) {
+        var chatBtn = e.target.closest('[data-chat]');
+        if (chatBtn) { openChat(chatBtn.getAttribute('data-chat')); return; }
+
+        var contactBtn = e.target.closest('[data-contact]');
+        if (contactBtn) { openContact(contactBtn.getAttribute('data-contact')); return; }
+
+        var listBtn = e.target.closest('[data-open-list]');
+        if (listBtn) { e.preventDefault(); openListModal(); return; }
+
+        var serviceBtn = e.target.closest('[data-service-filter]');
+        if (serviceBtn) {
+          state.q = '';
+          state.service = serviceBtn.getAttribute('data-service-filter');
+          state.area = 'All areas';
+          state.sort = 'recommended';
+          syncFilterUI();
+          renderHelpers();
+          document.getElementById('browse').scrollIntoView({ behavior: 'smooth', block: 'start' });
+          return;
+        }
+
+        if (e.target.closest('#empty-clear')) { resetFilters(); }
+      });
+
+      listForm.addEventListener('input', function (e) {
+        if (e.target && e.target.name) clearFieldError(e.target.name);
+      });
+      listForm.addEventListener('change', function (e) {
+        if (e.target && e.target.name) clearFieldError(e.target.name);
+      });
+      listForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var errors = validateForm();
+        var firstInvalid = null;
+        fieldNames.forEach(function (name) {
+          if (errors[name]) {
+            setFieldError(name, errors[name]);
+            if (!firstInvalid) firstInvalid = name;
+          } else {
+            clearFieldError(name);
+          }
+        });
+        if (firstInvalid) {
+          var field = listForm.elements[firstInvalid];
+          if (field && typeof field.focus === 'function') field.focus();
+          return;
+        }
+        addHelper();
+      });
+
+      $$('[data-close-list]').forEach(function (btn) { btn.addEventListener('click', closeListModal); });
+      $$('[data-close-contact]').forEach(function (btn) { btn.addEventListener('click', closeContact); });
+      $$('[data-close-chat]').forEach(function (btn) { btn.addEventListener('click', closeChat); });
+
+      contactCopy.addEventListener('click', function () {
+        var digits = contactCopy.getAttribute('data-phone');
+        var text = formatPhone(digits);
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () {
+            toast('Phone number copied.');
+          }).catch(function () {
+            toast('Could not copy automatically. The number is ' + text + '.', 'error');
+          });
+        } else {
+          toast('The number is ' + text + '.');
+        }
+      });
+      contactChat.addEventListener('click', function () {
+        var id = contactChat.getAttribute('data-helper-id');
+        closeContact();
+        if (id) setTimeout(function () { openChat(id); }, 60);
+      });
+
+      chatQuick.addEventListener('click', function (e) {
+        var btn = e.target.closest('[data-quick]');
+        if (!btn) return;
+        var helper = getHelper(activeChatId);
+        if (!helper) return;
+        var quick = QUICK_REPLIES[Number(btn.getAttribute('data-quick'))];
+        if (!quick) return;
+        sendChat(quick.label, quick.reply(helper));
+      });
+      chatForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var value = chatInput.value;
+        if (!value.trim()) return;
+        chatInput.value = '';
+        sendChat(value);
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key !== 'Escape') return;
+        if (!listRoot.classList.contains('hidden')) { closeListModal(); return; }
+        if (!contactRoot.classList.contains('hidden')) { closeContact(); return; }
+        if (chatRoot.classList.contains('is-open')) { closeChat(); return; }
+        closeMobileMenu();
+      });
+
+      // FAQ accordion
+      var faqButtons = $$('.faq-trigger');
+      faqButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var isOpen = btn.getAttribute('aria-expanded') === 'true';
+          faqButtons.forEach(function (other) {
+            other.setAttribute('aria-expanded', 'false');
+            var panel = document.getElementById(other.getAttribute('aria-controls'));
+            if (panel) {
+              panel.classList.remove('grid-rows-[1fr]');
+              panel.classList.add('grid-rows-[0fr]');
+            }
+            var icon = other.querySelector('[data-faq-icon]');
+            if (icon) icon.classList.remove('rotate-45');
+          });
+          if (!isOpen) {
+            btn.setAttribute('aria-expanded', 'true');
+            var panel = document.getElementById(btn.getAttribute('aria-controls'));
+            if (panel) {
+              panel.classList.remove('grid-rows-[0fr]');
+              panel.classList.add('grid-rows-[1fr]');
+            }
+            var icon = btn.querySelector('[data-faq-icon]');
+            if (icon) icon.classList.add('rotate-45');
+          }
+        });
+      });
+
+      window.addEventListener('scroll', function () {
+        header.classList.toggle('shadow-soft', window.scrollY > 8);
+      }, { passive: true });
+
+      // Scroll reveal
+      if ('IntersectionObserver' in window) {
+        var observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+        $$('.reveal').forEach(function (el) { observer.observe(el); });
+      } else {
+        $$('.reveal').forEach(function (el) { el.classList.add('is-visible'); });
+      }
+
+      // ---------- Init ----------
+      fillServiceSelect(heroService, true);
+      fillServiceSelect(filterService, true);
+      fillServiceSelect(listForm.elements.service, false);
+      refreshAreaOptions();
+      syncFilterUI();
+      renderHelpers();
+      yearEl.textContent = new Date().getFullYear();
+    })();
+  </script>
+</body>
+</html>
